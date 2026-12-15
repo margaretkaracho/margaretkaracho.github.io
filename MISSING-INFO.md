@@ -10,7 +10,7 @@ Everything below is a placeholder or gap in the site today. Items are listed exa
 - Current status: in progress or submitted? Date submitted if done
 - Photos or screenshots of the schematic/PCB (only if you are allowed to publish them)
 
-**Arduino & Microcontroller Fundamentals** (Learning · Embedded Systems · **Completed**, photos supplied Nov 2026, evidence-verified against `Arduino-Embedded-Foundations`)
+**The first Arduino kit and microcontroller fundamentals** (Learning · Embedded Systems · **Completed**, photos supplied Nov 2026, evidence-verified against `Arduino-Embedded-Foundations`)
 - ~~Experiments and evidence~~, **supplied.** Gallery added (16 photos). Still needed:
 - Exact month confirmation, card currently reads "May 2025 · gap year" (repo commit dates 6–11 May 2025; this overlaps the AWS coursework period, credential June 2025)
 - Notes for the 5 photos that are not in the repo: two-LED keyboard shot, Uno powered shot, Uno + Mega 2560 LED shots, Uno + 16×2 LCD + 7-segment shot

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e6eaed">
-  <title>Project Malito v1 - ESP32 Smart Irrigation &amp; Farm Monitoring · Margaret Karacho</title>
+  <title>Project Malito v1 · Margaret Karacho</title>
   <meta name="description" content="Project Malito v1: an ESP32 irrigation and farm-monitoring rig with Blynk remote control, sensor monitoring and automatic crop-profile irrigation.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=2026-11-19f">
-  <script src="../script.js?v=2026-11-19f" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=2026-11-19r">
+  <script src="../script.js?v=2026-11-19r" defer></script>
 </head>
 <body>
 
@@ -38,10 +38,10 @@
     <span>IoT · Agriculture</span>
     <span>ESP32 NodeMCU-32S</span>
     <span>Version 1 · May 2026</span>
-    <span>Prototype v1</span>
+    <span>Prototype</span>
   </div>
 
-  <h1>Project Malito v1 - ESP32 Smart Irrigation &amp; Farm Monitoring</h1>
+  <h1>Project Malito v1</h1>
   <p class="wu-standfirst">An internet-connected irrigation system built to answer one question: can a farmer in Nairobi water and monitor a farm in Kisumu from their phone, and can the system do most of it on its own? The farm is hypothetical. This is a lab rig, built and photographed at JKUAT during school term.</p>
 
   <figure>
@@ -54,7 +54,7 @@
   <p>The goal shaped everything else. Remote control because the farmer is far away. Automatic irrigation because nobody is there to watch the soil. Local readouts on an LCD because the farm side still has to be legible without a phone in hand.</p>
 
   <h2>What it is</h2>
-  <p>Project Malito is an internet-based irrigation and farm-monitoring system built around an ESP32 microcontroller. It explores how irrigation equipment, such as water pumps and solenoid valves, can be monitored and controlled remotely from a phone, so that someone could manage a farm without being physically present at it.</p>
+  <p>Project Malito v1 is an internet-based irrigation and farm-monitoring system built around an ESP32 microcontroller. It explores how irrigation equipment, such as water pumps and solenoid valves, can be monitored and controlled remotely from a phone, so that someone could manage a farm without being physically present at it.</p>
   <p>The concept places the farm in Kisumu, a hypothetical location, and the farmer in Nairobi. Wi-Fi carries the data, and the Blynk IoT platform provides a smartphone app and a web dashboard for laptop use.</p>
 
   <h2>What the user can do</h2>
@@ -175,7 +175,7 @@
   <p>The pump-side flow sensor measures water entering the system and the field-side sensor measures water reaching the crops. They count pulses at 7.5 per litre. Comparing the two shows what was delivered against what arrived, and a running total in litres accumulates from the field-side flow. Both the rate and the total are displayed on the LCD and in Blynk.</p>
 
   <h2>Sensor health and alarms</h2>
-  <p>Project Malito checks its own sensors continuously. A fault raises the buzzer and is shown on the display.</p>
+  <p>Project Malito v1 checks its own sensors continuously. A fault raises the buzzer and is shown on the display.</p>
   <table>
     <thead><tr><th>Sensor</th><th>Health check</th></tr></thead>
     <tbody>
@@ -732,12 +732,38 @@ void loop() {
     <li>A recorded walkthrough of the project is planned for release. The link will be added here once it is published.</li>
   </ul>
 
+  <section class="wu-refs" aria-label="References">
+    <div>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="../index.html#project-malito">Project Malito v1</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Related lab notes</h2>
+      <p>None for this note.</p>
+    </div>
+    <div>
+      <h2>External link</h2>
+      <ul>
+        <li><a href="https://blynk.io/" target="_blank" rel="noopener">Blynk IoT platform ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Supporting documents</h2>
+      <ul>
+        <li><a href="../documents/project-malito-overview-redacted.pdf" target="_blank" rel="noopener">Project overview (PDF) ↗</a></li>
+        <li><a href="../documents/project-malito-main.cpp" target="_blank" rel="noopener">Firmware source (C++) ↗</a></li>
+      </ul>
+    </div>
+  </section>
+
   <p class="wu-foot"><a href="../index.html#lab-notes">← Back to all lab notes</a> · <a href="../index.html#projects">Featured projects</a></p>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <span class="footer-line">Hosted on GitHub Pages</span>
+    <span class="footer-line telos">TELOS</span>
     <span>© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
     <a href="../index.html">Back to the career portfolio ↑</a>
   </div>

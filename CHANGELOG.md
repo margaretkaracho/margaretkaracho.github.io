@@ -1,5 +1,27 @@
 # Changelog, Margaret Karacho: Career Portfolio
 
+## 2026-12-15 · Bring the live site up to the latest package
+
+**Goal** — apply every change listed in the handoff brief, including the files and behaviours that never reached the live site.
+
+### What changed
+1. **Missing pages and tools added** — `projects/dual-boot.html` (the lab note behind "The dual-boot that fought back"), `photo-tuner.html` (drag, zoom, ±90° and fine rotate, localStorage, export/import), `photo-crops.json` (`{}`), and `HOW-TO-UPDATE.md`.
+2. **Proposed copy corrected** — the status pill and legend now read `Proposed`; the modal note is `<strong>Proposed.</strong> This entry will be updated once the work is verified.` The roadmap summary reads `Completed`, not `Recently Completed`.
+3. **"fifth-year" → "final-year"** in the roadmap, the Malito journey story, the Malito project details and About Me.
+4. **Interests are clickable** — Writing, Graphic Design and Video Editing link to their respective sites in a new tab, styled identically to the plain chips; Hardware Hacking and Cybersecurity stay plain.
+5. **CV behaviour** — both Download CV buttons open the PDF in a new tab and trigger a download through a document-level handler in `script.js`; the anchors no longer carry `download`.
+6. **Photo framing system** — `script.js` fetches `photo-crops.json` at runtime, normalises keys (`../` and `./` stripped), applies `translate/scale/rotate`, and re-applies through a MutationObserver to cards, galleries and journey slides. `photo-tuner.html` writes the file.
+7. **TELOS footer** added to `index.html` and every write-up, with the Creepster face embedded as a base64 `@font-face` in `styles.css`.
+8. **Project naming and status** — Project Malito is titled `Project Malito v1` everywhere with the `Prototype` chip; the Arduino card is `Arduino Fundamentals` while the lab note keeps its full title; skill-table lab links use the full lab-note title.
+9. **Photo fit** — project card window is 3:2 with cover + `50% 50%`; gallery, journey-thumbnail and note thumbnails use cover + `50% 42%`; lightbox, modal and write-up figures keep `contain`.
+10. **Reference panels** — write-ups carry the exact categories `Related projects`, `Related lab notes`, `External link`, `Supporting documents`.
+11. **Cache stamps** bumped from `?v=2026-11-19f` to `?v=2026-11-19r` on every CSS/JS reference.
+12. **Small fixes** — broken `#note-arduino-kit` anchors now point at `#note-arduino-foundations`; the Open Graph image points at `margaretkaracho.github.io`; the Ventoy page uses the shared footer.
+
+**Note:** `portfolio-preview.html` remains the old 33 MB generated snapshot; `build_preview.py` is not in this checkout.
+
+---
+
 ## 2026-11-19 (sixth pass) · Malito firmware published, write-up aligned to the code, palette moved to PCB emerald green
 
 **Goal** — publish the Malito firmware as a downloadable in the lab note, and change every teal to a PCB emerald green.
@@ -579,7 +601,7 @@ The full tool inventory is public at your explicit instruction ("public-full"). 
 
 **Goal:** bring the gap-year Arduino coursework (May 2025, after AWS Cloud Foundations) into the portfolio with real photos, verified against the source repo.
 
-### Arduino & Microcontroller Fundamentals (`projects.js`)
+### The first Arduino kit and microcontroller fundamentals (`projects.js`)
 - Was a placeholder ("To be confirmed"); now a **Completed** Learning entry, evidence: sketches, photos, repo.
 - Date set to **May 2025 · gap year** (repo commits 6–11 May 2025); overlaps the AWS coursework period (credential June 2025), see MISSING-INFO to confirm exact dating.
 - 16-photo gallery added. **9 photos are byte-identical (md5) to images in `margaretwanja/Arduino-Embedded-Foundations`** and are captioned with their lesson number: lesson 1 blinking LEDs, 3 5-bit binary counter, 5 analog read, 7 potentiometer analog read (×2), 8 if statements, 9 if statements three LEDs (+1 extra angle), 10 dimmable LEDs, 11 for-loop two LEDs.
@@ -591,10 +613,10 @@ The full tool inventory is public at your explicit instruction ("public-full"). 
 - The TFT display photo is added to the Malito gallery as a module trialled for Malito (v1 shipped with the 16×2 I²C LCD). It was **not** part of the gap-year Arduino set.
 
 ### Lab Notes (`projects.js`)
-- New note "Arduino & Microcontroller Fundamentals, learning notes" summarising the eleven-sketch progression.
+- New note "The first Arduino kit and microcontroller fundamentals, learning notes" summarising the eleven-sketch progression.
 
 ### Journey (`journey.js`)
-- "AWS & Linux" stop now references the Arduino coursework (May 2025), links Paul McWhorter's channel and opens Arduino & Microcontroller Fundamentals from the stop.
+- "AWS & Linux" stop now references the Arduino coursework (May 2025), links Paul McWhorter's channel and opens The first Arduino kit and microcontroller fundamentals from the stop.
 
 ### Docs
 - MISSING-INFO updated: Arduino photos supplied; remaining asks are the Credly badge URL, date confirmation and notes on the unmatched circuits.
@@ -604,7 +626,7 @@ The full tool inventory is public at your explicit instruction ("public-full"). 
 
 ## 2026-11-20 - Decisions applied: repo linked, Credly badge embedded, AWS dates corrected
 
-- **Repo linked** (user approved): the Arduino & Microcontroller Fundamentals card now links `https://github.com/margaretkaracho/Arduino-Embedded-Foundations` (renders on the card's "GitHub repo ↗" button in the pop-up), and the "AWS & Linux" Engineering Journey stop links it too, alongside Paul McWhorter's channel.
+- **Repo linked** (user approved): the The first Arduino kit and microcontroller fundamentals card now links `https://github.com/margaretkaracho/Arduino-Embedded-Foundations` (renders on the card's "GitHub repo ↗" button in the pop-up), and the "AWS & Linux" Engineering Journey stop links it too, alongside Paul McWhorter's channel.
 - **Off-repo photos kept** in the Arduino set per user: the LCD/7-segment build is captioned as an Arduino build, and both stand-alone 8-pin DIP flasher photos are captioned as part of the same self-teaching period (non-Arduino, discrete IC work). Lessons 2, 4 and 6 (which have no photos) are documented in the gallery notes and the lab note, and the repo link covers their sketches and demo videos.
 - **AWS coursework dates corrected** per user: coursework **Jan – Apr 2025**, exam **passed June 2025**. Updated in Education & Certifications and the Journey stop.
 - **Credly badge embedded** in Education & Certifications (official embed, badge id 17f2d6cd-12b8-4468-b288-af90e0f40949) plus a plain "View badge on Credly ↗" link for environments where the embed doesn't render (e.g., offline preview).
@@ -617,7 +639,7 @@ The full tool inventory is public at your explicit instruction ("public-full"). 
 - Added six approved Project Categories: **Academic, Personal, Attachment, Research, Learning, RUGE LABS** (was five; **Research** added).
 - Every project now has `category` (context of origin), `context` (short origin phrase), `cores` (one or more of the six Technical Cores) and an optional `gallery`.
 - Existing projects re-categorised per instruction: Malito → Academic (Microprocessors II Course Requirement); Cooking Oil ATM and Light and Hope Kids Tracker → Attachment (Fourth-Year Industrial Attachment - Simple Electrics); Nakuja → Research (Voluntary Research Contribution); NAS and Ubuntu Server → Learning (AI-assisted infrastructure learning); Dual-Boot → Learning (Linux experimentation); AC Wiring → Personal (independent practical electrical work).
-- Three explicit placeholder entries added without invented details: **KiCad PCB Design Assignment** (Academic, Electrical Engineering, "To be confirmed"), **Arduino & Microcontroller Fundamentals** (Learning, Embedded Systems, "To be confirmed"), **Ventoy Multiboot USB Toolkit** (Learning, Linux & Infrastructure, Planned until tested).
+- Three explicit placeholder entries added without invented details: **KiCad PCB Design Assignment** (Academic, Electrical Engineering, "To be confirmed"), **The first Arduino kit and microcontroller fundamentals** (Learning, Embedded Systems, "To be confirmed"), **Ventoy Multiboot USB Toolkit** (Learning, Linux & Infrastructure, Planned until tested).
 - Statuses kept truthful: Ubuntu Server and Linux NAS remain **Planned**; placeholders claim nothing. Featured Projects are Malito, Cooking Oil ATM, Kids Tracker and Dual-Boot.
 - Cover photo (`image`) is now separate from the `gallery` list; gallery entries carry `src`, `alt` and optional `caption`.
 

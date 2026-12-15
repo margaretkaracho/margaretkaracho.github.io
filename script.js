@@ -351,7 +351,7 @@
         ${contextLine}
         ${coresLine}
         <p>${esc(p.summary)}</p>
-        ${planned ? '<p class="planned-note"><strong>Proposed.</strong> Not yet built or tested. This entry will be updated once the work is verified.</p>' : ''}
+        ${planned ? '<p class="planned-note"><strong>Proposed.</strong> This entry will be updated once the work is verified.</p>' : ''}
         ${tbc ? '<p class="planned-note"><strong>To be confirmed.</strong> Details are awaiting my information. No dates, results or achievements are claimed here yet.</p>' : ''}
         ${p.details && p.details.length ? `<ul>${p.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
         ${p.stack && p.stack.length ? `<p class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
@@ -882,10 +882,97 @@
     show();
   }
 
+  /* ---------- Photo framing (photo-crops.json) ----------
+     photo-tuner.html writes { "images/path.jpg": { x, y, zoom, rotate } }.
+     Keys are paths relative to the site root, so leading ../ and ./ are
+     stripped before matching. Framing is applied again to anything rendered
+     later (project cards, galleries, journey slides). */
+  const normalisePhotoKey = (src) => String(src || '')
+    .trim()
+    .replace(/^(?:\.\.?\/)+/, '')
+    .replace(/^\/+/, '');
+  let photoCrops = {};
+
+  function applyCrop(img) {
+    if (!img || img.tagName !== 'IMG') return;
+    const key = normalisePhotoKey(img.getAttribute('src'));
+    const crop = key ? photoCrops[key] : null;
+    if (!crop) {
+      if (img.dataset.cropApplied) {
+        img.style.transform = '';
+        delete img.dataset.cropApplied;
+      }
+      return;
+    }
+    const x = Number(crop.x) || 0;
+    const y = Number(crop.y) || 0;
+    const zoom = Number(crop.zoom) || 1;
+    const rotate = Number(crop.rotate) || 0;
+    img.style.transform = `translate(${x}%, ${y}%) scale(${zoom}) rotate(${rotate}deg)`;
+    img.dataset.cropApplied = '1';
+  }
+
+  function applyPhotoCrops(root = document) {
+    if (root.tagName === 'IMG') { applyCrop(root); return; }
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll('img').forEach(applyCrop);
+  }
+
+  function loadPhotoCrops() {
+    const scriptEl = document.currentScript
+      || Array.from(document.scripts).find((s) => /(?:^|\/)script\.js(?:\?|$)/.test(s.src));
+    const base = scriptEl && scriptEl.src ? new URL('.', scriptEl.src) : new URL('./', location.href);
+    fetch(new URL('photo-crops.json', base).href, { cache: 'no-cache' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+        photoCrops = {};
+        Object.keys(data).forEach((key) => {
+          const value = data[key];
+          if (value && typeof value === 'object') photoCrops[normalisePhotoKey(key)] = value;
+        });
+        applyPhotoCrops(document);
+      })
+      .catch(() => { /* a missing or invalid crops file never blocks the page */ });
+  }
+
+  function watchPhotoCrops() {
+    if (!('MutationObserver' in window) || !document.body) return;
+    let queued = false;
+    const flush = () => { queued = false; applyPhotoCrops(document); };
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'attributes') { applyCrop(mutation.target); return; }
+        if (mutation.addedNodes && mutation.addedNodes.length) queued = true;
+      });
+      if (queued) requestAnimationFrame(flush);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  }
+
+  /* ---------- Download CV: open the PDF in a tab and download it ---------- */
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[href*="Margaret-Karacho-CV.pdf"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href) return;
+    e.preventDefault();
+    window.open(href, '_blank');
+    const temp = document.createElement('a');
+    temp.href = href;
+    temp.download = 'Margaret-Karacho-CV.pdf';
+    temp.style.display = 'none';
+    document.body.appendChild(temp);
+    temp.click();
+    temp.remove();
+  });
+
   function init() {
     renderProjects();
     renderJourney();
     renderNotes();
+    loadPhotoCrops();
+    watchPhotoCrops();
     linkifyMentions(document.body);
     paginateSkillTable();
     const year = $('#year');

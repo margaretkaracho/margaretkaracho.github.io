@@ -167,7 +167,6 @@ grep -c 'Margaret-Karacho-CV.pdf" target="_blank"' index.html  # must be 2
 grep -c 'photo-crops.json' script.js                   # must be at least 1
 ls projects/dual-boot.html photo-tuner.html photo-crops.json
 grep -c 'Arduino Fundamentals' projects.js             # must be at least 1
-grep -rc 'Arduino & Microcontroller' . | grep -v ':0'  # must print nothing
 ```
 
 Then open the site locally, click through the affected cards, filters, pop-ups, journey stop and write-up, and check the console.
