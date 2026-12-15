@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>Project Malito v1 - ESP32 Smart Irrigation &amp; Farm Monitoring · Margaret Karacho</title>
+  <meta name="description" content="Project Malito v1: an ESP32 irrigation and farm-monitoring rig with Blynk remote control, sensor monitoring and automatic crop-profile irrigation.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=2026-11-19f">
+  <script src="../script.js?v=2026-11-19f" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Career Portfolio</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#all-projects">Projects</a>
+      <a href="../index.html#journey">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#lab-notes" class="active" aria-current="page">Lab Notes</a>
+      <a href="../index.html#about">About Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wu">
+  <a class="wu-back" href="../index.html#lab-notes">← All lab notes</a>
+
+  <div class="wu-tags" aria-label="Tags">
+    <span>IoT · Agriculture</span>
+    <span>ESP32 NodeMCU-32S</span>
+    <span>Version 1 · May 2026</span>
+    <span>Prototype v1</span>
+  </div>
+
+  <h1>Project Malito v1 - ESP32 Smart Irrigation &amp; Farm Monitoring</h1>
+  <p class="wu-standfirst">An internet-connected irrigation system built to answer one question: can a farmer in Nairobi water and monitor a farm in Kisumu from their phone, and can the system do most of it on its own? The farm is hypothetical. This is a lab rig, built and photographed at JKUAT during school term.</p>
+
+  <figure>
+    <img src="../images/malito-v1-rig.jpg" width="720" height="389" alt="The Project Malito v1 test rig in the lab: a clear header tank on a wooden frame, a white farm-tank bucket with a sensor above it, a sealed enclosure and a black 12 V battery">
+    <figcaption>The v1 test rig in the JKUAT lab, photographed during school term. Top: header tank (water source). Middle: the 20 L bucket acts as the farm tank with the ultrasonic level sensor above it. Bottom left: pump and electronics enclosure; bottom right: 12 V sealed lead-acid battery.</figcaption>
+  </figure>
+
+  <h2>The goal</h2>
+  <p>One question drove the build. A farmer in Nairobi should be able to water and monitor a farm in Kisumu from a phone, and the system should do most of the work on its own. The farm is hypothetical. The rig answers the question on a bench at JKUAT, not in a field.</p>
+  <p>The goal shaped everything else. Remote control because the farmer is far away. Automatic irrigation because nobody is there to watch the soil. Local readouts on an LCD because the farm side still has to be legible without a phone in hand.</p>
+
+  <h2>What it is</h2>
+  <p>Project Malito is an internet-based irrigation and farm-monitoring system built around an ESP32 microcontroller. It explores how irrigation equipment, such as water pumps and solenoid valves, can be monitored and controlled remotely from a phone, so that someone could manage a farm without being physically present at it.</p>
+  <p>The concept places the farm in Kisumu, a hypothetical location, and the farmer in Nairobi. Wi-Fi carries the data, and the Blynk IoT platform provides a smartphone app and a web dashboard for laptop use.</p>
+
+  <h2>What the user can do</h2>
+  <ul>
+    <li>Turn irrigation pumps on and off remotely.</li>
+    <li>Open and close solenoid valves remotely.</li>
+    <li>Switch between automatic and manual irrigation modes, plus a drain/maintenance mode.</li>
+    <li>Monitor live environmental and water-related sensor data.</li>
+  </ul>
+
+  <h2>How it came together, photo by photo</h2>
+  <p>The honest order of events: plan, bench, plumbing, assembly. The grainy mid-build photographs are published as they were taken; they show what the workbench actually looked like, untidied and taped. The finished v1 rig is the photograph at the top of this page.</p>
+
+  <h3 class="wu-stage">1 · The wiring plan, before any power</h3>
+  <figure>
+    <img src="../images/malito/wiring-plan.jpg" width="1280" height="727" loading="lazy" alt="Printed ESP32 NODEMCU-32S ESP-32S Kit pinout sheet covered in handwritten wiring notes assigning sensors and outputs to specific pins">
+    <figcaption>The pinout sheet I wired against, with my own notes across it: A0 for soil moisture, the the relay gate line, red/green/orange LEDs, common GND, the I²C LCD SDA/SCL lines, and trigger/echo pairs for both tanks plus the flow sensor as a divider input. Underlying sheet © mischianti.org, CC BY-NC-ND.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/malito/esp32-board.jpg" width="1280" height="720" loading="lazy" alt="NodeMCU ESP-32S development board held in hand, showing the Espressif logo and pin headers">
+    <figcaption>The NodeMCU ESP-32S (v1.1) held in hand before wiring. Everything in this project hangs off this board.</figcaption>
+  </figure>
+
+  <h3 class="wu-stage">2 · On the bench</h3>
+  <figure>
+    <img src="../images/malito/bench-fittings.jpg" width="1600" height="1200" loading="lazy" alt="Bench during assembly: a sensor module resting in a clear plastic tray, PTFE thread-seal tape, white angle brackets and loose wires">
+    <figcaption>Component stage: a small module resting in its parts tray, thread-seal tape, angle brackets and hookup wire on the bench. The tape goes on the threaded joints, because the delivery line carries water under pump pressure.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/malito/bench-overview.jpg" width="1600" height="1200" loading="lazy" alt="The workbench during assembly: wiring reference sheets pinned above, bucket tanks staged, and the delivery line dry-fitted along the backboard with brass couplings">
+    <figcaption>The assembly bench: reference sheets pinned above, the tank buckets staged, and the delivery line dry-fitted with brass couplings on the backboard. The reservoir is a repurposed Tilly cooking-fat bucket; the branding is kept and nothing is cropped or concealed.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/malito/valve-coupling.jpg" width="900" height="1600" loading="lazy" alt="A hand holding a white solenoid valve body joined to a stainless 1/2 inch 304 coupling and a brass barb with clear tubing attached">
+    <figcaption>The heart of the fluid side: the solenoid valve body, a ½″ 304 stainless coupling and a brass barb, with the clear delivery tube already attached. This joint has to hold; it is the difference between a demo and a leak whenever the pump runs.</figcaption>
+  </figure>
+
+  <h3 class="wu-stage">3 · The assembled rig</h3>
+  <figure>
+    <img src="../images/malito/overhead-plumbing.jpg" width="730" height="1600" loading="lazy" alt="High-angle view of the tanks and the valve on the backboard, with the LED strip rails and clipped cable runs behind">
+    <figcaption>High-angle check once both tanks and the valve were mounted on the backboard: wiring clipped along the wall, the LED strip rails below, and the clear tubing routing from pump to valve.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/malito/front-overview.jpg" width="1594" height="1080" loading="lazy" alt="Front view of the rig: translucent header tub on the upper shelf, repurposed Tilly bucket on the floor with the pump beside it, taped control box on the left, LED strip on the backboard">
+    <figcaption>From the front: the header tub on the upper shelf, the Tilly bucket as the reservoir on the floor, the pump beside it, and the taped-up control box on the left. Photographed during assembly, before enclosure; the electronics demonstrably work before anything is made pretty.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/malito/workshop-context.jpg" width="720" height="389" loading="lazy" alt="The rig standing on its bench in the room, with a monitor, keyboard tray and chair at the workbench">
+    <figcaption>In context on the bench, monitor on the desk. The finish at this stage was deliberately tape-and-timber. At this point the build order was wiring first, enclosure second.</figcaption>
+  </figure>
+
+  <h3 class="wu-stage">4 · The finished v1</h3>
+  <p>Once wiring and plumbing checked out, the rig was assembled for v1: header tank, farm tank with the ultrasonic sensor above it, sealed enclosure and battery — the photograph at the top of this page, taken at JKUAT during school term, May 2026.</p>
+
+  <h2>Sensors and actuators</h2>
+  <ul>
+    <li><strong>Soil moisture sensor</strong> on GPIO34, analog, mapped from a raw 3200 to 1200 range to a percentage from 0 to 100. This is the input the irrigation decisions are made against.</li>
+    <li><strong>TDS/EC sensor</strong> on GPIO35, reported in ppm. It estimates water salinity, fertiliser concentration and suitability.</li>
+    <li><strong>DHT11</strong> on GPIO32 for temperature in °C and humidity in %.</li>
+    <li><strong>Two ultrasonic level sensors</strong>. One watches the reservoir, TRIG on GPIO4 and ECHO on GPIO15, with a depth of 23 cm. The other watches the farm tank, TRIG on GPIO18 and ECHO on GPIO19, with a depth of 17 cm. Each measured distance converts to a tank level from 0 to 100%.</li>
+    <li><strong>Water pump</strong> on GPIO26 through a MOSFET. A MOSFET was chosen over a relay for faster switching, no relay wear and lower power consumption.</li>
+    <li><strong>Solenoid valve</strong> on GPIO25 through a relay module, opening and closing the irrigation line.</li>
+    <li><strong>Two water-flow sensors</strong>. The pump-side sensor on GPIO5 measures flow entering the system. The field-side sensor on GPIO17 measures flow reaching the crops.</li>
+    <li><strong>Buzzer</strong> on GPIO27 for alarm conditions such as an extremely low water level or a system fault.</li>
+    <li><strong>Status LEDs</strong>, red on GPIO14 and green on GPIO13. Their logic is below.</li>
+  </ul>
+
+  <figure>
+    <img src="../images/esp32-pinout.jpg" width="1024" height="599" loading="lazy" alt="ESP32 NodeMCU-32S Kit pinout diagram">
+    <figcaption>ESP32 NodeMCU-32S Kit pinout, used as the reference for the v1 wiring. Diagram © mischianti.org, licensed CC BY-NC-ND, reproduced unmodified. <a href="https://www.mischianti.org" target="_blank" rel="noopener">mischianti.org ↗</a></figcaption>
+  </figure>
+
+  <h2>The pin map</h2>
+  <p>The whole rig hangs off one NodeMCU-32S. This is the complete assignment.</p>
+  <table>
+    <thead><tr><th>Part</th><th>Pin</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Soil moisture sensor</td><td><code>GPIO34</code></td><td>Analog moisture reading, <code>soilPct</code> 0–100%</td></tr>
+      <tr><td>TDS/EC sensor</td><td><code>GPIO35</code></td><td>Water quality in ppm</td></tr>
+      <tr><td>DHT11</td><td><code>GPIO32</code></td><td>Temperature and humidity</td></tr>
+      <tr><td>Reservoir ultrasonic</td><td><code>GPIO4 / GPIO15</code></td><td>TRIG / ECHO, reservoir depth 23 cm</td></tr>
+      <tr><td>Farm tank ultrasonic</td><td><code>GPIO18 / GPIO19</code></td><td>TRIG / ECHO, farm tank depth 17 cm</td></tr>
+      <tr><td>Red LED</td><td><code>GPIO14</code></td><td>Moisture below the crop threshold</td></tr>
+      <tr><td>Green LED</td><td><code>GPIO13</code></td><td>Moisture at or above the crop threshold</td></tr>
+      <tr><td>Pump flow sensor</td><td><code>GPIO5</code></td><td>Flow entering the system, L/min</td></tr>
+      <tr><td>Field flow sensor</td><td><code>GPIO17</code></td><td>Flow reaching the crops, L/min</td></tr>
+      <tr><td>Solenoid valve</td><td><code>GPIO25</code></td><td>Relay module, irrigation line open or closed</td></tr>
+      <tr><td>Water pump</td><td><code>GPIO26</code></td><td>MOSFET, transfer water</td></tr>
+      <tr><td>Buzzer</td><td><code>GPIO27</code></td><td>Alarms and faults</td></tr>
+      <tr><td>LCD SDA</td><td><code>GPIO21</code></td><td>I²C display, address <code>0x27</code></td></tr>
+      <tr><td>LCD SCL</td><td><code>GPIO22</code></td><td>I²C display, address <code>0x27</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Crop thresholds</h2>
+  <p>Each crop profile carries its own moisture threshold. When the reading drops below it, the crop needs irrigation.</p>
+  <table>
+    <thead><tr><th>Crop</th><th>Moisture threshold</th></tr></thead>
+    <tbody>
+      <tr><td>Cactus</td><td>20%</td></tr>
+      <tr><td>Maize</td><td>35%</td></tr>
+      <tr><td>Beans</td><td>50%</td></tr>
+      <tr><td>Tomato</td><td>65%</td></tr>
+      <tr><td>Spinach</td><td>75%</td></tr>
+    </tbody>
+  </table>
+  <pre class="tree">int cropThresholds[] = {20, 35, 50, 65, 75};</pre>
+
+  <h2>The LED indicators</h2>
+  <p>In the published firmware the LEDs follow the tank levels. The red LED on GPIO14 lights when a tank runs low, and the buzzer on GPIO27 escalates when either tank is nearly empty. The green LED on GPIO13 lights when both tanks are healthy. The indicators are being retied to soil moisture status instead, red when the reading is below the crop threshold and green when the requirement is satisfied.</p>
+
+  <h2>How the logic works</h2>
+  <p>The ESP32 reads the sensors continuously and makes irrigation decisions against the preset soil-moisture threshold for the active crop profile. When the soil is too dry, it starts the pump and opens the solenoid valve. When the target moisture is reached, it stops irrigation to conserve water. In automatic mode the decision combines the crop threshold, the tank level and the soil moisture reading.</p>
+  <p>Two more modes exist. Manual mode hands the pump and the valve to the phone, with pump on or off and valve open or close. Drain mode runs the pump off and the valve open, for emptying the system and for maintenance.</p>
+  <p>The automatic rules in the firmware are specific. The pump fills the farm tank when it falls below 30% and stops at 80%, as long as the reservoir holds water. The valve opens when the soil is below the crop threshold and the farm tank is above 15%, and closes when the reading recovers to the threshold plus ten points. If the reservoir drops below 10%, everything shuts down.</p>
+
+  <h2>Water accounting</h2>
+  <p>The pump-side flow sensor measures water entering the system and the field-side sensor measures water reaching the crops. They count pulses at 7.5 per litre. Comparing the two shows what was delivered against what arrived, and a running total in litres accumulates from the field-side flow. Both the rate and the total are displayed on the LCD and in Blynk.</p>
+
+  <h2>Sensor health and alarms</h2>
+  <p>Project Malito checks its own sensors continuously. A fault raises the buzzer and is shown on the display.</p>
+  <table>
+    <thead><tr><th>Sensor</th><th>Health check</th></tr></thead>
+    <tbody>
+      <tr><td>Reservoir ultrasonic</td><td>Valid distance</td></tr>
+      <tr><td>Farm tank ultrasonic</td><td>Valid distance</td></tr>
+      <tr><td>Soil sensor</td><td>ADC range</td></tr>
+      <tr><td>TDS sensor</td><td>ADC range</td></tr>
+      <tr><td>DHT11</td><td>No NaN values</td></tr>
+      <tr><td>Flow sensor 1</td><td>Pulse detection while the pump runs</td></tr>
+      <tr><td>Flow sensor 2</td><td>Pulse detection while the valve is open</td></tr>
+    </tbody>
+  </table>
+  <p>The buzzer alarms when either tank falls below 10%, and the firmware logs a critical alert event to Blynk with it.</p>
+
+  <h2>Local display</h2>
+  <p>A 16×2 I²C LCD at address 0x27 gives local, real-time feedback. It cycles through ten screens. The title and mode. Both tank levels together, reservoir and farm tank. Soil moisture with the crop profile. Temperature and humidity. Pump and valve status. Sensor health, naming the first fault it finds. The crop threshold. The water quality TDS reading. The pump flow rate. And the total water used.</p>
+
+  <h2>Firmware, Blynk and tools</h2>
+  <p>The firmware is written in C++ with the Arduino framework. It is built with PlatformIO in a virtual environment under Linux and uploaded to the board from the terminal. Remote control and monitoring run on the Blynk template named Project Malito.</p>
+  <p>From the phone the user watches tank level, soil moisture, temperature, humidity, water quality and flow rate, switches the pump on or off, opens and closes the valve, and moves between automatic, manual and drain modes.</p>
+  <table>
+    <thead><tr><th>Blynk pin</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>V0</code></td><td>Manual pump on or off</td></tr>
+      <tr><td><code>V1</code></td><td>Manual valve open or close</td></tr>
+      <tr><td><code>V2</code></td><td>Automatic mode switch</td></tr>
+      <tr><td><code>V3</code></td><td>Crop profile selection</td></tr>
+      <tr><td><code>V4</code></td><td>Drain mode switch</td></tr>
+      <tr><td><code>V5</code></td><td>Reservoir level</td></tr>
+      <tr><td><code>V6</code></td><td>Farm tank level</td></tr>
+      <tr><td><code>V7</code></td><td>Soil moisture</td></tr>
+      <tr><td><code>V8</code></td><td>Temperature</td></tr>
+      <tr><td><code>V9</code></td><td>Humidity</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The firmware</h2>
+  <p>One main.cpp in a PlatformIO project, uploaded to the board from the terminal. The published copy keeps the Blynk token and the Wi-Fi credentials as placeholders.</p>
+  <pre class="tree">project-malito/
+├── platformio.ini
+├── src/
+│   └── main.cpp
+├── include/
+├── lib/
+└── test/</pre>
+  <p class="wu-sketchname">Firmware — <code>main.cpp</code> · <a href="../documents/project-malito-main.cpp" download>Download the firmware</a></p>
+  <details class="code-fold"><summary>Show the firmware</summary>
+  <pre class="tree">#include &lt;Arduino.h&gt;
+
+#define BLYNK_TEMPLATE_ID    &quot;TMPL2INIBAFSP&quot;
+#define BLYNK_TEMPLATE_NAME  &quot;Project Malito&quot;
+#define BLYNK_AUTH_TOKEN     &quot;YOUR_BLYNK_AUTH_TOKEN&quot;
+
+#include &lt;WiFi.h&gt;
+#include &lt;BlynkSimpleEsp32.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;DHT.h&gt;
+
+const char* ssid     = &quot;YOUR_WIFI_SSID&quot;;
+const char* password = &quot;YOUR_WIFI_PASSWORD&quot;;
+
+#define SOIL_PIN        34
+#define TDS_PIN         35
+#define DHT_PIN         32
+#define DHT_TYPE        DHT11
+#define TRIG_RESERVOIR  4
+#define ECHO_RESERVOIR  15
+#define TRIG_FARMTANK   18
+#define ECHO_FARMTANK   19
+#define PUMP_PIN        26
+#define VALVE_PIN       25
+#define FLOW_PUMP       5
+#define FLOW_FIELD      17
+#define GREEN_LED       13
+#define RED_LED         14
+#define BUZZER_PIN      27
+#define RESERVOIR_DEPTH 23
+#define FARMTANK_DEPTH  17
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+DHT dht(DHT_PIN, DHT_TYPE);
+BlynkTimer timer;
+
+bool autoMode    = false;
+bool drainMode   = false;
+int  cropProfile = 0;
+int  lcdScreen   = 0;
+
+int cropThresholds[] = {20, 35, 50, 65, 75};
+String cropNames[] = {&quot;CACTUS&quot;, &quot;MAIZE&quot;, &quot;BEANS&quot;, &quot;TOMATO&quot;, &quot;SPINACH&quot;};
+
+volatile int flowPulsesPump = 0;
+volatile int flowPulsesField = 0;
+float totalWaterUsed = 0.0;
+float pumpFlowRate = 0.0;
+float fieldFlowRate = 0.0;
+
+bool sensorOK_Reservoir = false;
+bool sensorOK_FarmTank = false;
+bool sensorOK_Soil = false;
+bool sensorOK_DHT = false;
+bool sensorOK_PumpFlow = false;
+bool sensorOK_FieldFlow = false;
+bool sensorOK_TDS = false;
+
+void IRAM_ATTR pumpFlowISR() {
+    flowPulsesPump++;
+}
+
+void IRAM_ATTR fieldFlowISR() {
+    flowPulsesField++;
+}
+
+float getDistance(int trigPin, int echoPin) {
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+
+    long duration = pulseIn(echoPin, HIGH, 30000);
+
+    return duration * 0.034 / 2.0;
+}
+
+int getTankLevel(int trigPin, int echoPin, int depth) {
+    float distance = getDistance(trigPin, echoPin);
+
+    if (distance &lt;= 0 || distance &gt; depth) return 0;
+
+    int level = map((int)distance, depth, 0, 0, 100);
+
+    return constrain(level, 0, 100);
+}
+
+void calculateFlowRates() {
+    pumpFlowRate = (flowPulsesPump / 7.5);
+    fieldFlowRate = (flowPulsesField / 7.5);
+
+    totalWaterUsed += (fieldFlowRate / 60.0);
+
+    flowPulsesPump = 0;
+    flowPulsesField = 0;
+}
+
+void checkSensorHealth() {
+    float resDist = getDistance(TRIG_RESERVOIR, ECHO_RESERVOIR);
+    sensorOK_Reservoir = (resDist &gt; 0 &amp;&amp; resDist &lt; 400);
+
+    float farmDist = getDistance(TRIG_FARMTANK, ECHO_FARMTANK);
+    sensorOK_FarmTank = (farmDist &gt; 0 &amp;&amp; farmDist &lt; 400);
+
+    int soilRaw = analogRead(SOIL_PIN);
+    sensorOK_Soil = (soilRaw &gt; 10 &amp;&amp; soilRaw &lt; 4090);
+
+    float temp = dht.readTemperature();
+    float hum = dht.readHumidity();
+    sensorOK_DHT = !(isnan(temp) || isnan(hum));
+
+    sensorOK_PumpFlow = !(digitalRead(PUMP_PIN) == HIGH &amp;&amp; flowPulsesPump == 0);
+    sensorOK_FieldFlow = !(digitalRead(VALVE_PIN) == HIGH &amp;&amp; flowPulsesField == 0);
+
+    int tdsRaw = analogRead(TDS_PIN);
+    sensorOK_TDS = (tdsRaw &gt; 10 &amp;&amp; tdsRaw &lt; 4090);
+}
+
+void updateLCD() {
+    lcd.clear();
+
+    switch (lcdScreen) {
+        case 0:
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;PROJECT MALITO&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(autoMode ? &quot;MODE: AUTO&quot; : &quot;MODE: MANUAL&quot;);
+            break;
+
+        case 1: {
+            int res = getTankLevel(TRIG_RESERVOIR, ECHO_RESERVOIR, RESERVOIR_DEPTH);
+            int farm = getTankLevel(TRIG_FARMTANK, ECHO_FARMTANK, FARMTANK_DEPTH);
+
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;RES:&quot;);
+            lcd.print(sensorOK_Reservoir ? String(res) + &quot;%&quot; : &quot;ERR&quot;);
+
+            lcd.setCursor(8, 0);
+            lcd.print(&quot;FARM:&quot;);
+            lcd.print(sensorOK_FarmTank ? String(farm) + &quot;%&quot; : &quot;ERR&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(&quot;TANK LEVELS&quot;);
+            break;
+        }
+
+        case 2: {
+            int soilPct = map(analogRead(SOIL_PIN), 3200, 1200, 0, 100);
+            soilPct = constrain(soilPct, 0, 100);
+
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;SOIL:&quot;);
+            lcd.print(sensorOK_Soil ? String(soilPct) + &quot;%&quot; : &quot;ERR&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(&quot;CROP:&quot;);
+            lcd.print(cropNames[cropProfile]);
+            break;
+        }
+
+        case 3: {
+            float temp = dht.readTemperature();
+            float hum = dht.readHumidity();
+
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;TEMP:&quot;);
+            lcd.print(sensorOK_DHT ? String(temp, 1) + &quot;C&quot; : &quot;ERR&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(&quot;HUM:&quot;);
+            lcd.print(sensorOK_DHT ? String(hum, 1) + &quot;%&quot; : &quot;ERR&quot;);
+            break;
+        }
+
+        case 4:
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;PUMP:&quot;);
+            lcd.print(digitalRead(PUMP_PIN) ? &quot;ON &quot; : &quot;OFF&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(&quot;VALVE:&quot;);
+            lcd.print(digitalRead(VALVE_PIN) ? &quot;OPEN  &quot; : &quot;CLOSED&quot;);
+            break;
+
+        case 5: {
+            int ok = 0;
+
+            if (sensorOK_Reservoir) ok++;
+            if (sensorOK_FarmTank) ok++;
+            if (sensorOK_Soil) ok++;
+            if (sensorOK_DHT) ok++;
+            if (sensorOK_PumpFlow) ok++;
+            if (sensorOK_FieldFlow) ok++;
+            if (sensorOK_TDS) ok++;
+
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;SENSORS:&quot;);
+            lcd.print(ok);
+            lcd.print(&quot;/7 OK&quot;);
+
+            lcd.setCursor(0, 1);
+
+            if (!sensorOK_Reservoir) lcd.print(&quot;FAULT:RESERVOIR&quot;);
+            else if (!sensorOK_FarmTank) lcd.print(&quot;FAULT:FARMTANK &quot;);
+            else if (!sensorOK_Soil) lcd.print(&quot;FAULT:SOIL     &quot;);
+            else if (!sensorOK_DHT) lcd.print(&quot;FAULT:DHT11    &quot;);
+            else if (!sensorOK_PumpFlow) lcd.print(&quot;FAULT:PUMPFLOW &quot;);
+            else if (!sensorOK_FieldFlow) lcd.print(&quot;FAULT:FIELDFLOW&quot;);
+            else if (!sensorOK_TDS) lcd.print(&quot;FAULT:TDS      &quot;);
+            else lcd.print(&quot;ALL SENSORS OK!&quot;);
+
+            break;
+        }
+
+        case 6:
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;CROP THRESHOLD&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(cropNames[cropProfile]);
+            lcd.print(&quot;:&quot;);
+            lcd.print(cropThresholds[cropProfile]);
+            lcd.print(&quot;%&quot;);
+            break;
+
+        case 7: {
+            int rawTDS = analogRead(TDS_PIN);
+            float tdsPPM = rawTDS * (3.3 / 4095.0) * 1000;
+
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;WATER QUALITY&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(&quot;TDS:&quot;);
+            lcd.print(sensorOK_TDS ? String(tdsPPM, 0) + &quot;ppm&quot; : &quot;ERR&quot;);
+            break;
+        }
+
+        case 8:
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;PUMP FLOW RATE&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(String(pumpFlowRate, 1));
+            lcd.print(&quot; L/min&quot;);
+            break;
+
+        case 9:
+            lcd.setCursor(0, 0);
+            lcd.print(&quot;TOTAL WATER&quot;);
+
+            lcd.setCursor(0, 1);
+            lcd.print(String(totalWaterUsed, 2));
+            lcd.print(&quot; Litres&quot;);
+            break;
+    }
+
+    lcdScreen = (lcdScreen + 1) % 10;
+}
+
+void sendSensorData() {
+    int resLevel = getTankLevel(TRIG_RESERVOIR, ECHO_RESERVOIR, RESERVOIR_DEPTH);
+    int farmLevel = getTankLevel(TRIG_FARMTANK, ECHO_FARMTANK, FARMTANK_DEPTH);
+
+    int rawSoil = analogRead(SOIL_PIN);
+    int soilPct = map(rawSoil, 3200, 1200, 0, 100);
+    soilPct = constrain(soilPct, 0, 100);
+
+    float temp = dht.readTemperature();
+    float hum = dht.readHumidity();
+
+    Blynk.virtualWrite(V5, resLevel);
+    Blynk.virtualWrite(V6, farmLevel);
+    Blynk.virtualWrite(V7, soilPct);
+    Blynk.virtualWrite(V8, temp);
+    Blynk.virtualWrite(V9, hum);
+
+    if (resLevel &lt; 10 || farmLevel &lt; 10) {
+        digitalWrite(RED_LED, HIGH);
+        digitalWrite(GREEN_LED, LOW);
+        digitalWrite(BUZZER_PIN, HIGH);
+
+        Blynk.logEvent(&quot;critical_alert&quot;, &quot;CRITICAL: Tank nearly empty!&quot;);
+    }
+    else if (resLevel &lt; 30 || farmLevel &lt; 30) {
+        digitalWrite(RED_LED, HIGH);
+        digitalWrite(GREEN_LED, LOW);
+        digitalWrite(BUZZER_PIN, LOW);
+    }
+    else {
+        digitalWrite(GREEN_LED, HIGH);
+        digitalWrite(RED_LED, LOW);
+        digitalWrite(BUZZER_PIN, LOW);
+    }
+
+    if (drainMode) {
+        digitalWrite(PUMP_PIN, LOW);
+        digitalWrite(VALVE_PIN, HIGH);
+        return;
+    }
+
+    if (autoMode) {
+        int threshold = cropThresholds[cropProfile];
+
+        if (farmLevel &lt; 30 &amp;&amp; resLevel &gt; 10)
+            digitalWrite(PUMP_PIN, HIGH);
+        else if (farmLevel &gt;= 80)
+            digitalWrite(PUMP_PIN, LOW);
+
+        if (soilPct &lt; threshold &amp;&amp; farmLevel &gt; 15)
+            digitalWrite(VALVE_PIN, HIGH);
+        else if (soilPct &gt;= threshold + 10)
+            digitalWrite(VALVE_PIN, LOW);
+
+        if (resLevel &lt; 10) {
+            digitalWrite(PUMP_PIN, LOW);
+            digitalWrite(VALVE_PIN, LOW);
+        }
+    }
+}
+
+BLYNK_WRITE(V0) {
+    if (!autoMode &amp;&amp; !drainMode) {
+        int val = param.asInt();
+
+        digitalWrite(PUMP_PIN, val);
+
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print(&quot;MANUAL PUMP     &quot;);
+
+        lcd.setCursor(0, 1);
+        lcd.print(val ? &quot;PUMP: ON        &quot; : &quot;PUMP: OFF       &quot;);
+    }
+    else {
+        Blynk.virtualWrite(V0, 0);
+
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print(&quot;SWITCH TO       &quot;);
+
+        lcd.setCursor(0, 1);
+        lcd.print(&quot;MANUAL FIRST!   &quot;);
+    }
+}
+
+BLYNK_WRITE(V1) {
+    if (!autoMode &amp;&amp; !drainMode) {
+        int val = param.asInt();
+
+        digitalWrite(VALVE_PIN, val);
+
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print(&quot;MANUAL VALVE    &quot;);
+
+        lcd.setCursor(0, 1);
+        lcd.print(val ? &quot;VALVE: OPEN     &quot; : &quot;VALVE: CLOSED   &quot;);
+    }
+    else {
+        Blynk.virtualWrite(V1, 0);
+
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print(&quot;SWITCH TO       &quot;);
+
+        lcd.setCursor(0, 1);
+        lcd.print(&quot;MANUAL FIRST!   &quot;);
+    }
+}
+
+BLYNK_WRITE(V2) {
+    autoMode = param.asInt();
+
+    if (!autoMode) {
+        digitalWrite(PUMP_PIN, LOW);
+        digitalWrite(VALVE_PIN, LOW);
+
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print(&quot;MANUAL MODE ON  &quot;);
+
+        lcd.setCursor(0, 1);
+        lcd.print(&quot;YOU ARE IN CTRL &quot;);
+    }
+    else {
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print(&quot;AUTO MODE ON    &quot;);
+
+        lcd.setCursor(0, 1);
+        lcd.print(&quot;SYSTEM IN CTRL  &quot;);
+    }
+}
+
+BLYNK_WRITE(V3) {
+    cropProfile = param.asInt();
+}
+
+BLYNK_WRITE(V4) {
+    drainMode = param.asInt();
+
+    if (!drainMode) {
+        digitalWrite(PUMP_PIN, LOW);
+        digitalWrite(VALVE_PIN, LOW);
+    }
+}
+
+void setup() {
+    Serial.begin(115200);
+
+    pinMode(PUMP_PIN, OUTPUT);
+    pinMode(VALVE_PIN, OUTPUT);
+    pinMode(GREEN_LED, OUTPUT);
+    pinMode(RED_LED, OUTPUT);
+    pinMode(BUZZER_PIN, OUTPUT);
+
+    pinMode(TRIG_RESERVOIR, OUTPUT);
+    pinMode(TRIG_FARMTANK, OUTPUT);
+    pinMode(ECHO_RESERVOIR, INPUT);
+    pinMode(ECHO_FARMTANK, INPUT);
+
+    pinMode(FLOW_PUMP, INPUT_PULLUP);
+    pinMode(FLOW_FIELD, INPUT_PULLUP);
+
+    digitalWrite(PUMP_PIN, LOW);
+    digitalWrite(VALVE_PIN, LOW);
+    digitalWrite(GREEN_LED, LOW);
+    digitalWrite(RED_LED, LOW);
+    digitalWrite(BUZZER_PIN, LOW);
+
+    attachInterrupt(digitalPinToInterrupt(FLOW_PUMP), pumpFlowISR, RISING);
+    attachInterrupt(digitalPinToInterrupt(FLOW_FIELD), fieldFlowISR, RISING);
+
+    lcd.init();
+    lcd.backlight();
+
+    lcd.setCursor(0, 0);
+    lcd.print(&quot;PROJECT MALITO&quot;);
+
+    lcd.setCursor(0, 1);
+    lcd.print(&quot;STARTING...&quot;);
+
+    delay(2000);
+
+    dht.begin();
+
+    Blynk.begin(BLYNK_AUTH_TOKEN, ssid, password);
+
+    timer.setInterval(2000L, sendSensorData);
+    timer.setInterval(3000L, updateLCD);
+    timer.setInterval(5000L, checkSensorHealth);
+    timer.setInterval(1000L, calculateFlowRates);
+
+    lcd.clear();
+
+    lcd.setCursor(0, 0);
+    lcd.print(&quot;MALITO ONLINE&quot;);
+
+    lcd.setCursor(0, 1);
+    lcd.print(&quot;ALL SYSTEMS GO!&quot;);
+
+    Serial.println(&quot;PROJECT MALITO READY!&quot;);
+}
+
+void loop() {
+    Blynk.run();
+    timer.run();
+}</pre>
+  </details>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li>Embedded systems development and IoT system design.</li>
+    <li>Sensor interfacing, and hardware–software integration.</li>
+    <li>Wireless communication, real-time monitoring and automation.</li>
+    <li>Debugging and troubleshooting embedded systems.</li>
+  </ul>
+
+  <h2>Limits of this write-up</h2>
+  <div class="wu-callout">
+    <p>This is a lab rig, and the farm location is hypothetical. No field trial, measured water saving or long-term result is claimed here. Crop coverage in v1 is limited to five profiles.</p>
+  </div>
+
+  <h2>Version 2: the PLC proposal</h2>
+  <p>Version 2 is a different machine. Precision Irrigation of Saline Soils in Coastal Kenya is a PLC-based multi-zone irrigation control system, written as a project proposal supervised by Eng. Muiga. It is a proposal and not yet an approved project.</p>
+  <p>Salinity limits crop production on the coast, where high evaporation, poor drainage and inefficient irrigation let soluble salts build up in the root zone. The proposal cites a Kenya Soil Survey assessment that about 40% of the country's land is salt-affected (Wanjogu et al., 2004), and a 2023 survey of farmers in Kilifi and Kwale where large majorities reported salts in irrigation water harming their crops (Oluoch, Muindi and Gogo, 2023). Coastal farms grow crops with different water needs and salt tolerances, yet low-cost automated irrigation applies one moisture setting to all of them.</p>
+  <p>The proposed system runs six zones, each one a crop and location documented in coastal Kenya. Amaranthus at Mivumoni in Kwale. Cassava at Kaloleni in Kilifi. Cowpea at Mariakani in Kilifi. Maize at the Bura Irrigation Scheme in Tana River. Rice at the Tana Delta project across Tana River and Lamu. Sugarcane at Ramisi in Kwale. Each zone gets its own crop profile, with soil moisture controlling water delivery and electrical conductivity monitoring salinity.</p>
+  <p>The build is a laboratory-scale prototype. Microcontrollers handle sensor data acquisition while the PLC keeps responsibility for the irrigation control of the whole system, and an HMI dashboard displays zone status.</p>
+  <figure>
+    <img src="../images/malito-v2-flowchart.png" alt="Proposed Malito v2 system flow: a 20-litre jerrycan feeds a 12-volt pump into an elevated tank with overflow and drain return; each of six crop zones runs a valve, flow sensor, moisture probe and collection cup; an EC probe tests each cup first and drainage collects in a 5-litre jerrycan; a microcontroller feeds a PLC that controls irrigation, with an HMI on laptop and phone" loading="lazy">
+    <figcaption>How the proposed Malito v2 would work. Water moves from a 20-litre jerrycan through a 12-volt pump to an elevated tank with overflow and drain return. Six branches each run a valve, flow sensor, crop zone and collection cup. The EC probe tests each cup first, and the cups drain into a 5-litre jerrycan. Microcontroller, PLC and HMI share the control and monitoring. A visualisation of the proposed final-year project, not yet built.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Proposal — <a href="../documents/project-malito-v2-proposal.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
+  <ul>
+    <li>A 12864B V2.0 graphic LCD, 128×64 on an ST7920-class controller, is lined up to replace the 16×2. It brings graphics, tank drawings, moisture bars and a real interface.</li>
+    <li>Use an existing crop database, so the system can take the farm's location into account and advise what to plant.</li>
+    <li>Extend crop coverage beyond the five profiles in v1.</li>
+    <li>Field testing (on the roadmap, not yet done).</li>
+  </ul>
+
+  <h2>Documents and recordings</h2>
+  <ul>
+    <li><a href="../documents/project-malito-overview-redacted.pdf" target="_blank" rel="noopener">Project overview, three pages (PDF) ↗</a></li>
+    <li>A recorded walkthrough of the project is planned for release. The link will be added here once it is published.</li>
+  </ul>
+
+  <p class="wu-foot"><a href="../index.html#lab-notes">← Back to all lab notes</a> · <a href="../index.html#projects">Featured projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-line">Hosted on GitHub Pages</span>
+    <span>© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
+    <a href="../index.html">Back to the career portfolio ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

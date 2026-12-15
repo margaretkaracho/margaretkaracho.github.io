@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>Arduino &amp; Microcontroller Fundamentals, learning notes · Margaret Karacho</title>
+  <meta name="description" content="The self-taught Arduino course run written up lesson by lesson, each with its photograph, sketch and notes, from the first blinking LED to for loops.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=2026-11-19f">
+  <script src="../script.js?v=2026-11-19f" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Career Portfolio</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#all-projects">Projects</a>
+      <a href="../index.html#journey">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#lab-notes" class="active" aria-current="page">Lab Notes</a>
+      <a href="../index.html#about">About Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wu">
+  <a class="wu-back" href="../index.html#lab-notes">← All lab notes</a>
+
+  <div class="wu-tags" aria-label="Tags">
+    <span>Learning · Embedded</span>
+    <span>Arduino Uno · Mega 2560</span>
+    <span>May – Jun 2025 · gap year</span>
+    <span>Self-taught</span>
+  </div>
+
+  <h1>Arduino &amp; Microcontroller Fundamentals, from the first blinking LED to for loops</h1>
+  <p class="wu-standfirst">The self-taught Arduino period written up lesson by lesson. Each one carries the photograph where one survives, the sketch as published in the Arduino-Embedded-Foundations repository, and the notes behind it. This period earned no certificate. It was repetition, notes and repaired mistakes.</p>
+
+  <figure>
+    <a class="ph-video" href="https://youtu.be/y-y6oTbItpY" target="_blank" rel="noopener" aria-label="Watch the blinking LED build on the Ruge Labs channel"><img src="../images/arduino/01-blinking-leds.jpeg" width="1280" height="576" alt="Arduino Uno with a breadboard, coloured LEDs and jumper wires"></a>
+    <figcaption>Lesson 1, and the first thing that ever obeyed code I wrote. Digital outputs on pins 13, 12 and 11, each with its own timing pattern.</figcaption>
+  </figure>
+
+  <p class="wu-sketchname">All eleven sketches in one file — <a href="../documents/arduino-sketches.zip" download>Download the sketches (.zip)</a></p>
+
+  <h2>The lessons in order</h2>
+  <p>Eleven sketches following Paul McWhorter's Arduino course during the gap year. The numbered photographs match the copies in the repository. The five-bit build of lesson 3, and lessons 4 and 6, are documented in the repo but were never photographed, so their sketches stand in for them.</p>
+
+  <h3 class="wu-stage">1 · Blinking LEDs</h3>
+  <figure>
+    <a class="ph-video" href="https://youtu.be/y-y6oTbItpY" target="_blank" rel="noopener" aria-label="Watch the blinking LED build on the Ruge Labs channel"><img src="../images/arduino/01-blinking-leds.jpeg" width="1280" height="576" alt="Arduino Uno with a breadboard, coloured LEDs and jumper wires"></a>
+    <figcaption>Lesson 1. Digital outputs on pins 13, 12 and 11, each with its own timing pattern. This is where the whole run started.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>1_blinking_leds.ino</code> · <a href="../documents/arduino-sketches/1_blinking_leds.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">void setup() {
+  // put your setup code here, to run once:
+  pinMode(13,OUTPUT);
+  pinMode(12,OUTPUT);
+  pinMode(11,OUTPUT);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  digitalWrite(13,HIGH);
+  delay(1000);
+  digitalWrite(13,LOW);
+  delay(1000);
+  digitalWrite(12,HIGH);
+  delay(100);
+  digitalWrite(12,LOW);
+  delay(100);
+  digitalWrite(11,HIGH);
+  delay(500);
+  digitalWrite(11,LOW);
+  delay(500);
+
+
+}</pre>
+  </details>
+  <p>Three LEDs on pins 13, 12 and 11, each blinking on its own rhythm (one second, a tenth of a second, half a second). The first sketch of the run and the first thing that ever obeyed code I wrote.</p>
+  <h3 class="wu-stage">2 · Four-bit binary counter</h3>
+  <figure>
+    <a class="ph-video" href="https://youtu.be/a0Opr0JLVPk" target="_blank" rel="noopener" aria-label="Watch the two-bit binary counter build on the Ruge Labs channel"><img src="../images/arduino/two-bit-binary-counter.jpeg" width="1600" height="1200" loading="lazy" alt="The two-bit binary counter, two LEDs as the two bits, on a breadboard photographed on a keyboard"></a>
+    <figcaption>The two-bit binary counter, two LEDs as the two bits, photographed on a keyboard.</figcaption>
+  </figure>
+  <p>Counting 0 to 3 with two LEDs on pins 8 and 9. The two-bit counter is the small rehearsal for the course counter below.</p>
+  <figure>
+    <a class="ph-video" href="https://youtu.be/-F1eAVhAcW0" target="_blank" rel="noopener" aria-label="Watch the four-bit binary counter count 0 to 15 on the Ruge Labs channel"><img src="../images/arduino/four-bit-binary-counter.jpeg" width="1280" height="960" loading="lazy" alt="The four-bit binary counter, four red LEDs as the four bits, over a notebook with handwritten notes"></a>
+    <figcaption>The four-bit binary counter, four red LEDs as the four bits, notebook beside it.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>2_binary_counter_with_leds_4bit.ino</code> · <a href="../documents/arduino-sketches/2_binary_counter_with_leds_4bit.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//Declare pins and make it a habit to do so as it makes it easier to change pins.
+//Each pin represents the port number in which you are going to use.
+
+int pin2=2;
+int pin3=3;
+int pin4=4;
+int pin5=5;
+void setup() {
+  // put your setup code here, to run once:
+  //This code only runs once and tells the arduino which ports you are working with.
+  //For example pin2 which has been declared as two is an output so the arduino knows.
+  pinMode(pin2,OUTPUT);
+  pinMode(pin3,OUTPUT);
+  pinMode(pin4,OUTPUT);
+  pinMode(pin5,OUTPUT);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  //MAKING A BINARY COUNTER USING LEDS
+
+  //Number 0 -0000
+ digitalWrite(pin2,LOW);
+ digitalWrite(pin3,LOW);
+ digitalWrite(pin4,LOW);   
+ digitalWrite(pin5,LOW);
+
+ delay(1000);
+
+//Number 1 - 0001
+ digitalWrite(pin2,LOW);
+ digitalWrite(pin3,LOW);
+ digitalWrite(pin4,LOW);
+ digitalWrite(pin5,HIGH);
+
+ delay(1000);
+
+//Number 2 -0010
+ digitalWrite(pin2,LOW);
+ digitalWrite(pin3,LOW);
+ digitalWrite(pin4,HIGH);
+ digitalWrite(pin5,LOW);
+
+ delay(1000);
+
+//Number 3 - 0011
+ digitalWrite(pin2,LOW);
+ digitalWrite(pin3,LOW);
+ digitalWrite(pin4,HIGH);
+ digitalWrite(pin5,HIGH);
+
+ delay(1000);
+
+ //Number 4 -0100
+digitalWrite(pin2,LOW);
+digitalWrite(pin3,HIGH);
+digitalWrite(pin4,LOW);
+digitalWrite(pin5,LOW);
+
+delay(1000);
+
+//Number 5 - 0101
+digitalWrite(pin2,LOW);
+digitalWrite(pin3,HIGH);
+digitalWrite(pin4,LOW);
+digitalWrite(pin5,HIGH);
+
+delay(1000);
+
+//Number 6 - 0110
+digitalWrite(pin2,LOW);
+digitalWrite(pin3,HIGH);
+digitalWrite(pin4,HIGH);
+digitalWrite(pin5,LOW);
+
+delay(1000);
+
+//Number 7 - 0111
+digitalWrite(pin2,LOW);
+digitalWrite(pin3,HIGH);
+digitalWrite(pin4,HIGH);
+digitalWrite(pin5,HIGH);
+
+delay(1000);
+
+//Number 8 - 1000
+digitalWrite(pin2,HIGH);
+digitalWrite(pin3,LOW);
+digitalWrite(pin4,LOW);
+digitalWrite(pin5,LOW);
+
+delay(1000);
+
+//Number 9 - 1001
+digitalWrite(pin2,HIGH);
+digitalWrite(pin3,LOW);
+digitalWrite(pin4,LOW);
+digitalWrite(pin5,HIGH);
+
+delay(1000);
+
+//Number 10  -1010
+digitalWrite(pin2,HIGH);
+digitalWrite(pin3,LOW);
+digitalWrite(pin4,HIGH);
+digitalWrite(pin5,LOW);
+
+delay(1000);
+
+//Number 11 - 1011
+digitalWrite(pin2,HIGH);
+digitalWrite(pin3,LOW);
+digitalWrite(pin4,HIGH);
+digitalWrite(pin5,HIGH);
+
+delay(1000);
+
+//Number 12 - 1100
+digitalWrite(pin2,HIGH);
+digitalWrite(pin3,HIGH);
+digitalWrite(pin4,LOW);
+digitalWrite(pin5,LOW);
+
+delay(1000);
+
+//Number 13 - 1101
+digitalWrite(pin2,HIGH);
+digitalWrite(pin3,HIGH);
+digitalWrite(pin4,LOW);
+digitalWrite(pin5,HIGH);
+
+delay(1000);
+
+//Number 14 - 1110
+digitalWrite(pin2,HIGH);
+digitalWrite(pin3,HIGH);
+digitalWrite(pin4,HIGH);
+digitalWrite(pin5,LOW);
+
+delay(1000);
+
+//Number 15 - 1111
+  
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+
+  delay(1000);
+
+}
+//As this part of the code loops then after 15 the leds will flash 0 and so on.
+//Using the number 1000 as a number instead of declaring it in the beginning is a mistake.
+//If I wanted to change the delay time , I would have to change every value.
+// If I had declared it as FOR EXAMPLE int waittime-1000; this would have been avoided.
+//If I did that I would easily change the delay time by changing the declared variable.
+//Made by Margaret Wanja Karacho</pre>
+  </details>
+  <p>Four LEDs on pins 2 to 5 count 0 to 15 in binary. The closing comments are the real lesson. The delays were hard-coded numbers repeated sixteen times, so changing the speed meant changing every one of them. The note I left myself was to declare a waittime variable instead.</p>
+  <h3 class="wu-stage">3 · Five-bit binary counter</h3>
+  <p class="muted">No photograph of the five-bit build survives in the album. The sketch below documents it.</p>
+  <p class="wu-sketchname">Sketch — <code>3_binary_counter_with_leds_5bit.ino</code> · <a href="../documents/arduino-sketches/3_binary_counter_with_leds_5bit.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">  int pin2=2;
+  int pin3=3;
+  int pin4=4;
+  int pin5=5;
+  int pin6=6;
+  int waittime=1000;
+
+  //Having learnt the importance of learning to declare variables try this project on your own of making a 5bit binary counter.
+  //5 bit binary counter using leds
+  //Easily change the pin names to match your preferred pin number
+  void setup() {
+    // put your setup code here, to run once:
+    pinMode(pin2,OUTPUT);
+    pinMode(pin3,OUTPUT);
+    pinMode(pin4,OUTPUT);
+    pinMode(pin5,OUTPUT);
+    pinMode(pin6,OUTPUT);
+
+  }
+
+  void loop() {
+    // put your main code here, to run repeatedly:
+    //Number 0 - 00000
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+  
+    //Number 1 - 00001
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 2 - 00010
+    digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 3 - 00011
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 4-  00100
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 5 - 00101
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 6 - 00110
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 7 - 00111
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 8 - 01000
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 9 - 01001
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 10 - 01010
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 11- 01011
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 12- 01100
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 13- 01101
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 14 -01110
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 15 -01111
+  digitalWrite(pin2,LOW);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 16 -10000
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 17 -10001
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 18 -10010
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 19 -10011
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 20- 10100
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+    //Number 21 -10101
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+    //Number 22 -10110
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+  
+  //Number 23 -10111
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,LOW);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 24- 11000
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 25 -11001
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 26 -11010
+
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 27 -11011
+
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,LOW);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+  
+    //Number 28 -11100
+
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,LOW);
+
+  delay(waittime);
+
+    //Number 29 -11101
+
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,LOW);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+    //Number 30 -11110
+
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,LOW);
+
+   delay(waittime);
+
+   //Number 31 -11111
+  digitalWrite(pin2,HIGH);
+  digitalWrite(pin3,HIGH);
+  digitalWrite(pin4,HIGH);
+  digitalWrite(pin5,HIGH);
+  digitalWrite(pin6,HIGH);
+
+  delay(waittime);
+
+  }
+
+//MADE BY MARGARET WANJA KARACHO
+//DATED ----6TH MAY 2025</pre>
+  </details>
+  <p>The lesson 2 note put into practice. Five LEDs count 0 to 31 and the delay is one declared variable, waittime. The sketch is dated 6th May 2025 at the bottom.</p>
+  <h3 class="wu-stage">4 · Analog write (PWM)</h3>
+  <p class="wu-sketchname">Sketch — <code>4_AnalogWrite.ino</code> · <a href="../documents/arduino-sketches/4_AnalogWrite.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//UNDERSTANDING THE ARDUINO ANALOG WRITE
+//of course use variables it is coding good practice
+int redPin=9;
+int bright=255;
+int medium=5;
+int low=0;
+int wait=2000;
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode (redPin,OUTPUT);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  //The number we put should between 0 and 255.
+  //Zero represents zero volts and 255 represents five volts.
+  analogWrite(redPin,bright);
+
+  delay(wait);
+
+  analogWrite(redPin,medium);
+
+  delay(wait);
+
+  analogWrite(redPin,low);
+
+  delay(wait);
+}
+//with this you can play with different levels of brigtness of an LED</pre>
+  </details>
+  <p>Pin 9 fades between brightness levels with analogWrite. Zero is zero volts and 255 is five volts, with a bright, a medium and a low level played in a loop. No photograph survives for this one either.</p>
+  <h3 class="wu-stage">5 · Analog read</h3>
+  <figure>
+    <img src="../images/arduino/05-analog-read.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno powered on with its L and ON LEDs lit, connected to a breadboard with two resistors">
+    <figcaption>Lesson 5. The Uno powered up beside the divider on the breadboard. The L and ON LEDs are lit, the Serial Monitor is doing the talking.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>5_AnalogRead.ino</code> · <a href="../documents/arduino-sketches/5_AnalogRead.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//UNDERSTANDING HOW TO READ ANALOG VOLTAGE
+//AnalogWrite pins are the ones with squiqily thingy beside them and ofcourse 1 and 0 should not be used because they are for communication.
+//It is good coding practice to declare variables over just using numbers inside your code.
+//It makes it easier to change your values later as you just change what you declared.
+//Analog read pins are labeled fron A0 to A5
+//Pictures of the circuit will be attached
+int readPin=A3;
+int readVal;
+float V2=0;
+int wait(500);
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(readPin,INPUT);
+  Serial.begin(9600);
+//Serial.begin is a command to mean you want to access the serial monitor.
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  readVal=analogRead(readPin);
+  V2=(5./1023.)*readVal;
+  Serial.println(V2);
+  //Serial.printIn means print v2 in the serial monitor on a new line.
+  delay(wait);
+
+  //The serial monitor display values between zero and and 1023.
+  //0 represents zero and 1023 represents 5 volts.
+
+
+}</pre>
+  </details>
+  <p>Reading a voltage on A3 and converting the 0 to 1023 reading to volts with (5.0 / 1023.0) × readVal. The sketch opens the Serial Monitor at 9600 baud and prints the computed voltage on a new line.</p>
+  <h3 class="wu-stage">6 · The Serial Monitor</h3>
+  <p class="wu-sketchname">Sketch — <code>6_UsingSerrialMonitorAndPrintCommand.ino</code> · <a href="../documents/arduino-sketches/6_UsingSerrialMonitorAndPrintCommand.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//UNDERSTANDING THE SERIAL MONITOR AND PRINT
+int J=1;
+int wait=3000;
+String myString=&quot;J =&quot;;
+
+void setup() {
+  // put your setup code here, to run once:
+  //9600 IS THE BAUD RATE
+  Serial.begin(9600);
+
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  Serial.print(myString);
+  Serial.println(J);
+  J=J+1;
+  delay(wait);
+
+
+}</pre>
+  </details>
+  <p>A counting J printed through Serial.print and Serial.println at 9600 baud, the smallest possible proof that the board and the laptop were actually talking. No photograph survives.</p>
+  <h3 class="wu-stage">7 · Potentiometer analog read</h3>
+  <figure>
+    <img src="../images/arduino/07-potentiometer-analog-read.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno on a breadboard wired to a potentiometer, sitting on a yellow sheet of paper">
+    <figcaption>Lesson 7. The potentiometer on A2, turning the dial to move the voltage.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/arduino/07-potentiometer-serial-monitor.jpeg" width="720" height="1280" loading="lazy" alt="Laptop screen showing the Arduino IDE Serial Monitor printing lines of potentiometer voltage readings">
+    <figcaption>Lesson 7, the other half. The Serial Monitor printing live potentiometer voltages from the Uno.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>7_potentiometer_analog_read.ino</code> · <a href="../documents/arduino-sketches/7_potentiometer_analog_read.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//ANALOG READ ON POTENTIOMETER
+int readPin=A2;
+int wait=5000;
+float readVal;
+float V2;
+
+void setup() {
+  // put your setup code here, to run once:
+  
+  Serial.begin(9600);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  readVal=analogRead(readPin);
+  V2=(5./1023.)*readVal;
+  Serial.print(&quot;The voltage is &quot;);
+  Serial.println(V2);
+  delay(wait);
+
+}</pre>
+  </details>
+  <p>The potentiometer on A2 with the voltage computed the same way as lesson 5 and printed with the words The voltage is. The two photographs are the circuit and its output side by side.</p>
+  <h3 class="wu-stage">8 · If statements</h3>
+  <figure>
+    <img src="../images/arduino/08-if-statements.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno on a breadboard with a potentiometer and an LED, wired over a keyboard">
+    <figcaption>Lesson 8. The potentiometer circuit from lesson 7 with one LED added. The LED lights when the reading passes 4.0 V.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>8_if_statements.ino</code> · <a href="../documents/arduino-sketches/8_if_statements.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//IF STATEMENTS IN ARDUINO
+//ADDITIONAL LED ADDED TO THE POTETIOMETER CIRCUIT FROM EARLIER
+
+
+int readPin=A2;
+int ledPin=9;
+int wait=3000;
+float readVal;
+float V2;
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+  pinMode(readPin,INPUT);
+  pinMode(ledPin,OUTPUT);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+ readVal=analogRead(readPin);
+ V2=(5./1023.)*readVal;
+ Serial.print(&quot; Potetiometer Voltage is &quot;);
+Serial.println(V2);
+if(V2&gt;4.0){
+  digitalWrite(ledPin,HIGH);
+}
+ //THE LED SHOULD TURN ON WHEN THE VOLTAGE EXCEEDS 4.
+ //THIS IS AN EXAMPLE OF HOW TO USE THE IF STATEMENT IN ARDUINO.
+ 
+if(V2&lt;4.0){
+  digitalWrite(ledPin,LOW);
+}
+delay(wait);
+}</pre>
+  </details>
+  <p>The potentiometer circuit from lesson 7 with one LED added on pin 9. The if statement turns the LED on when the voltage exceeds 4.0 and off below it, the first sketch where a decision existed.</p>
+  <h3 class="wu-stage">9 · If statements with three LEDs</h3>
+  <p>The three coloured LEDs, red, yellow and green, became a traffic light set, the way Paul McWhorter builds them in his course.</p>
+  <figure>
+    <img src="../images/arduino/09-if-statements-three-leds.jpeg" width="1280" height="720" loading="lazy" alt="Three coloured LEDs, red, yellow and green, wired as traffic lights the way Paul McWhorter builds them, with a potentiometer on a wooden desk">
+    <figcaption>The three coloured LEDs, red, yellow and green, wired as traffic lights the way Paul McWhorter builds them in his course.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/arduino/09-three-leds-alt-angle.jpeg" width="1280" height="720" loading="lazy" alt="The traffic light build from another angle, Paul McWhorter&#x27;s lesson open on the laptop behind">
+    <figcaption>The traffic light build from another angle, Paul McWhorter&#x27;s lesson open on the laptop behind.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>9_if_statements_three_leds.ino</code> · <a href="../documents/arduino-sketches/9_if_statements_three_leds.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//IF STATEMENTS USING THREE LEDS :
+//RED IS ON WHEN VOLTAGE IS ABOVE 4V
+//GREEN IS ON WHEN VOLTAGE IS UNDER 3V
+//YELLOW IS ON WHEN VOLTAGE IS BETWEEN 3 AND 4 VOLTS
+int readPin=A3;
+int redpin=2;
+int yellowpin=3;
+int greenpin=4;
+float readVal;
+float V2;
+int wait=3000;
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(readPin,INPUT);
+  pinMode(redpin,OUTPUT);
+  pinMode(yellowpin,OUTPUT);
+  pinMode(greenpin,OUTPUT);
+  Serial.begin(9600);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+readVal=analogRead(readPin);
+V2=(5./1023.)*readVal;
+Serial.print(&quot; The voltage is &quot;);
+Serial.println(V2);
+if(V2&gt;4.0){
+  digitalWrite(redpin,HIGH);
+
+}
+if (V2&lt;4.0){
+  digitalWrite(redpin,LOW);
+}
+if (V2&gt;=3 &amp;&amp; V2&lt;=4){
+  digitalWrite(yellowpin,HIGH);
+}
+if (V2&lt;3){
+  digitalWrite(yellowpin,LOW);
+}
+if (V2&gt;4.0){
+  digitalWrite(yellowpin,LOW);
+}
+if (V2&lt;3.0){
+  digitalWrite(greenpin,HIGH);
+}
+ if (V2&gt;3.0){
+  digitalWrite(greenpin,LOW);
+ }
+
+delay(wait);
+}</pre>
+  </details>
+  <p>Red above 4 V, yellow between 3 and 4 V, green below 3 V. Three thresholds on one reading, and the sketch that made the if statement feel ordinary.</p>
+  <h3 class="wu-stage">10 · Dimmable LEDs</h3>
+  <figure>
+    <img src="../images/arduino/10-dimmable-leds.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno wired to a breadboard with a potentiometer and a single red LED on a wooden desk">
+    <figcaption>Lesson 10. The potentiometer becomes a dimmer. analogWrite scales the dial to 0 through 255.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>10_dimmable_LEDS.ino</code> · <a href="../documents/arduino-sketches/10_dimmable_LEDS.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//DIMMABLE LED PROJECT
+int wait=3000;
+float potVal;
+int redPin=9;
+int potPin=A2;
+float LedVal;
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+  pinMode(potPin,INPUT);
+  pinMode(redPin,OUTPUT);
+
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  potVal=analogRead(potPin);
+  LedVal=(255./1023.)*potVal;
+  Serial.print(&quot; The voltage at this point is &quot;);
+  analogWrite(redPin,LedVal);
+  Serial.println(LedVal);
+  delay(wait);
+
+}</pre>
+  </details>
+  <p>analogWrite with a value scaled from the potentiometer, (255.0 / 1023.0) × potVal. Turning the dial dims the LED instead of switching it, the lesson 4 and lesson 7 halves finally meeting.</p>
+  <h3 class="wu-stage">11 · For loops</h3>
+  <figure>
+    <img src="../images/arduino/11-for-loop-two-leds.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno wired to a breadboard with two LEDs and series resistors on a wooden desk">
+    <figcaption>Lesson 11. Three yellow blinks then five red blinks, driven by two for loops instead of repeated code.</figcaption>
+  </figure>
+  <p class="wu-sketchname">Sketch — <code>11_ForLoop_two_leds.ino</code> · <a href="../documents/arduino-sketches/11_ForLoop_two_leds.ino" download>Download</a></p>
+  <details class="code-fold"><summary>Show the sketch</summary>
+  <pre class="tree">//UNDERSTANDING ARDUINO FOR LOOPS
+int wait=3000;
+int red=2;
+int yellow=3;
+int one=1000;
+int yellowBlink=3;
+int redBlink=5;
+int j;
+
+void setup() {
+  // put your setup code here, to run once:
+ pinMode(red,OUTPUT);
+ pinMode(yellow,OUTPUT);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  for(j=1;j&lt;=yellowBlink; j=j+1){
+digitalWrite(yellow,HIGH);
+delay(one);
+digitalWrite(yellow,LOW);
+delay(one);
+  }
+  for(j=1; j&lt;=redBlink; j=j+1){
+digitalWrite(red,HIGH);
+delay(one);
+digitalWrite(red,LOW);
+delay(one);
+  }
+
+}</pre>
+  </details>
+  <p>Three yellow blinks then five red blinks, driven by two for loops instead of pasted repetition. The last lesson of the course run.</p>
+  <h2>Beyond the course, from the same period</h2>
+  <p>The course run above is not the whole Arduino period. These builds sit alongside it, and none of them are in the lesson repo. The 8-pin DIP flasher came from learning 555-style timing circuits before finishing the course.</p>
+  <figure>
+    <img src="../images/arduino/uno-breadboard-powered.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno powered on via USB, lying on a yellow sheet of paper next to a breadboard with two resistors">
+    <figcaption>Workbench shot from the course. The Uno powered up beside the breadboard.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/arduino/uno-lcd-seven-segment.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno wired to a breadboard carrying a 16 by 2 character LCD with a blue backlight and a red 7-segment display showing 1, over a keyboard">
+    <figcaption>Arduino build driving a 16×2 character LCD with a blue backlight and a red 7-segment display showing 1.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/arduino/mega-led-keyboard.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Mega 2560 on a laptop keyboard, wired to two breadboards with red and yellow LEDs lit">
+    <figcaption>Arduino Mega 2560 wired to two breadboards with red and yellow LEDs.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/arduino/timer-ic-flasher-white-led.jpeg" width="1280" height="720" loading="lazy" alt="Breadboard with an 8-pin DIP IC, potentiometer, diode, resistors, capacitors and a white LED, on a gold cloth">
+    <figcaption>Stand-alone flasher built around an 8-pin DIP IC with discrete components, extending beyond the Arduino course.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/arduino/timer-ic-flasher-red-led.jpeg" width="1599" height="899" loading="lazy" alt="The same 8-pin DIP IC breadboard build, photographed with its red LED lit">
+    <figcaption>The same stand-alone flasher with its red LED lit.</figcaption>
+  </figure>
+  <p class="wu-foot"><a href="https://github.com/margaretkaracho/Arduino-Embedded-Foundations" target="_blank" rel="noopener">Arduino-Embedded-Foundations on GitHub ↗</a></p>
+  <h2>What is not on this page</h2>
+  <ul>
+    <li>Photographs for lessons 4 and 6. They were never taken; the sketches are the record.</li>
+    <li>The video demonstrations for the binary-counter lessons live in the repository as mp4 files.</li>
+
+  </ul>
+
+  <p class="wu-foot"><a href="../index.html#lab-notes">← Back to all lab notes</a> · <a href="../index.html#projects">Featured projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-line">Hosted on GitHub Pages</span>
+    <span>© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
+    <a href="../index.html">Back to the career portfolio ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

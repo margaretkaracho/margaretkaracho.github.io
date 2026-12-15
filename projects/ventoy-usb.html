@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>Ventoy Multiboot USB Toolkit - The Three-USB Architecture · Margaret Karacho</title>
+  <meta name="description" content="The architecture of three USB drives for multiboot, engineering and experimental work: a Ventoy OS collection, a RUGE engineering toolkit and an experimental black box. Documented as planned, not yet built and tested.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=2026-11-19f">
+  <script src="../script.js?v=2026-11-19f" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Career Portfolio</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#all-projects">Projects</a>
+      <a href="../index.html#journey">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#lab-notes" class="active" aria-current="page">Lab Notes</a>
+      <a href="../index.html#about">About Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wu">
+  <a class="wu-back" href="../index.html#all-projects">← All projects</a>
+
+  <div class="wu-tags" aria-label="Tags">
+    <span>Linux · Boot Toolkit</span>
+    <span>Ventoy</span>
+    <span>Three drives · 64 GB / 16 GB / ~4 GB</span>
+    <span>In development</span>
+  </div>
+
+  <h1>Ventoy Multiboot USB Toolkit</h1>
+  <p class="wu-standfirst">Three USB drives, three jobs: one trusted drive to boot operating systems, one engineering toolkit for bench and field work, and one experimental black box for fault testing. This page documents the selected architecture exactly as it stands, including what is pending. Nothing here is built and tested yet, so this is a plan on paper, not a completion report.</p>
+
+  <figure>
+    <img src="../images/linux/ventoy-boot-menu.jpg" width="720" height="400" alt="Ventoy boot menu with Boot in normal mode, Boot in wimboot mode, File checksum and Return to previous menu options">
+    <figcaption>The Ventoy boot menu photographed during setup: Boot in normal mode, Boot in wimboot mode, File checksum and Return to previous menu. No usernames, device UUIDs or personal files are shown. This is the only artefact verified so far.</figcaption>
+  </figure>
+
+  <p class="planned-note"><strong>Status, read this first.</strong> The three drives below are a selected layout, not a verified installation. USB 1 has 17 ISO filenames reported present with Kali unverified. USB 2 is a selected partition-layout proposal and was never established as a finished Ventoy drive. USB 3 has no verified files at all. The last-known free-space reading for USB 1 is about 29 GB. No ISO has been boot-tested for this architecture yet.</p>
+
+  <h2>Why three drives</h2>
+  <p>The design borrows from how workshops physically separate hazards. Three jobs exist, and mixing them pollutes all of them, so the jobs get their own media:</p>
+  <ul>
+    <li><strong>USB 1, trusted boot.</strong> The OS collection. This is the drive you plug into a machine you intend to fix or install, so nothing experimental goes on it.</li>
+    <li><strong>USB 2, RUGE Engineering Toolkit.</strong> The bench drive for hardware work, offline, with recovery tools and reverse-engineering utilities for boards like the ones at Lectrotel and Simple Electrics.</li>
+    <li><strong>USB 3, experimental.</strong> A sacrificial-ish media for fault testing and mischief with unknown hardware. Nothing on it is trusted, and nothing trusted goes near it.</li>
+  </ul>
+  <p>The isolation rule is simple. Trusted tools never mix with the black box. If a drive is opened to an untrusted payload, it does not get used on a client machine again.</p>
+
+  <h2>USB 1 - 64 GB, Ventoy OS Collection</h2>
+  <p>Ventoy, multi-boot operating systems, diagnostics and recovery. Free space as last reported: <strong>about 29 GB</strong>.</p>
+  <pre class="tree">USB 1 — VENTOY (64 GB)
+├── Operating Systems
+│   ├── Windows 10
+│   ├── Ubuntu 24.04.5.1
+│   ├── Fedora
+│   ├── Rocky Linux
+│   ├── openSUSE
+│   ├── Linux Mint
+│   ├── Arch Linux
+│   ├── Alpine Linux
+│   ├── Void Linux
+│   ├── FreeBSD
+│   ├── NetBSD
+│   └── Kali Linux
+├── Recovery &amp; Diagnostics
+│   ├── Clonezilla
+│   ├── GParted
+│   ├── Memtest86+
+│   ├── ShredOS
+│   └── SystemRescue
+└── Pending selections
+    ├── NixOS
+    ├── FreeDOS
+    ├── Ultimate Boot CD
+    ├── rEFInd
+    ├── Hiren's BootCD PE
+    ├── Tails
+    ├── Security Onion
+    └── Qubes OS</pre>
+  <p class="planned-note"><strong>Verification status.</strong> 17 ISO filenames were previously reported as present. Kali's download and completion status still required verification at the time of writing. The pending selections were not confirmed as copied. The OS list spans Windows and Linux plus the BSDs, because the point of the drive is to boot whatever a half-dead machine can be asked to run, not to be a Linux fan club.</p>
+
+  <h2>USB 2 - 16 GB, RUGE Engineering Toolkit</h2>
+  <p>The offline hardware bench in a pocket: recovery, a persistent Linux, and a firmware and PCB analysis vault. This was the selected partition-layout proposal, not a verified completed installation, and it was not established as a Ventoy drive.</p>
+  <pre class="tree">USB 2 — ENGINEERING TOOLKIT (16 GB)
+├── EFI_RESCUE (300 MB)
+│   ├── Super Grub2 Disk
+│   ├── UEFI Shell
+│   └── netboot.xyz.efi
+├── Debian Live + Persistence (8 GB)
+│   └── Debian environment
+├── RUGE_VAULT (~5.3 GB)
+│   ├── TinyCore CorePlus
+│   ├── ImHex
+│   ├── Cutter
+│   ├── PulseView
+│   ├── OpenBoardView
+│   └── Firmware analysis scripts
+└── Reserved (~2 GB)</pre>
+  <p class="planned-note"><strong>Verification status.</strong> Selected layout only. The 8 GB Debian Live with persistence was planned as the day-to-day work environment, with RUGE_VAULT holding ImHex for hex work, Cutter and Ghidra-adjacent analysis of firmware, PulseView for logic-analyser captures, OpenBoardView for boardview files and TinyCore CorePlus as the ultra-light fallback. Boot of every component from this drive, on real hardware, is unverified.</p>
+
+  <h2>USB 3 - ~4 GB, BLACKBOX</h2>
+  <p>The experimental USB. It exists for fault testing, capacity verification and untrusted experiments, the two things you want near real operating systems only in controlled doses.</p>
+  <pre class="tree">USB 3 — BLACKBOX (~4 GB)
+└── Experimental USB
+    ├── Fault testing
+    ├── Capacity verification
+    └── Untrusted experiments</pre>
+  <p class="planned-note"><strong>Verification status.</strong> Kept separate from the trusted boot and engineering tools. No completed files or free-space reading were ever confirmed for this drive. It stays unlabelled outside this page on purpose.</p>
+
+  <h2>What "done" means for this project</h2>
+  <ul>
+    <li>Every ISO on USB 1 has its checksum verified against the publisher's published SHA256, recorded on this page.</li>
+    <li>Kali's download completes and is hash-verified, or it is removed from the list.</li>
+    <li>The pending selections (NixOS, FreeDOS, Ultimate Boot CD, rEFInd, Hiren's BootCD PE, Tails, Security Onion, Qubes OS) are either copied and verified, or struck off here.</li>
+    <li>USB 2 boots: EFI rescue chain works, Debian Live with persistence writes and survives a reboot, every tool in RUGE_VAULT launches.</li>
+    <li>USB 3 gets its capacity test on record and a first supervised fault test is logged.</li>
+    <li>Final free space is measured on all three drives and this page is updated with the numbers.</li>
+    <li>Only then does the project card flip from In development to Completed, with photographs.</li>
+  </ul>
+
+  <p class="section-note">Published in full at the owner's request. It is a personal build log, not a security guide, and possession of these tools is never a licence for anything improper. If you are borrowing the architecture, bring your own judgement and your own authorisation for anything you point it at.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>Margaret Wanja Karacho · Career Portfolio</p>
+    <p><a href="../index.html">Back to the portfolio →</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
