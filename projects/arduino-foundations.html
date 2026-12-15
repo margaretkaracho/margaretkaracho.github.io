@@ -7,8 +7,8 @@
   <title>Arduino &amp; Microcontroller Fundamentals, learning notes · Margaret Karacho</title>
   <meta name="description" content="The self-taught Arduino course run written up lesson by lesson, each with its photograph, sketch and notes, from the first blinking LED to for loops.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=2026-11-19r">
-  <script src="../script.js?v=2026-11-19r" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=2026-12-15c">
+  <script src="../script.js?v=2026-12-15c" defer></script>
 </head>
 <body>
 
@@ -44,19 +44,14 @@
   <h1>Arduino &amp; Microcontroller Fundamentals, from the first blinking LED to for loops</h1>
   <p class="wu-standfirst">The self-taught Arduino period written up lesson by lesson. Each one carries the photograph where one survives, the sketch as published in the Arduino-Embedded-Foundations repository, and the notes behind it. This period earned no certificate. It was repetition, notes and repaired mistakes.</p>
 
-  <figure>
-    <a class="ph-video" href="https://youtu.be/y-y6oTbItpY" target="_blank" rel="noopener" aria-label="Watch the blinking LED build on the Ruge Labs channel"><img src="../images/arduino/01-blinking-leds.jpeg" width="1280" height="576" alt="Arduino Uno with a breadboard, coloured LEDs and jumper wires"></a>
-    <figcaption>Lesson 1, and the first thing that ever obeyed code I wrote. Digital outputs on pins 13, 12 and 11, each with its own timing pattern.</figcaption>
-  </figure>
-
   <p class="wu-sketchname">All eleven sketches in one file — <a href="../documents/arduino-sketches.zip" download>Download the sketches (.zip)</a></p>
 
   <h2>The lessons in order</h2>
-  <p>Eleven sketches following Paul McWhorter's Arduino course during the gap year. The numbered photographs match the copies in the repository. The five-bit build of lesson 3, and lessons 4 and 6, are documented in the repo but were never photographed, so their sketches stand in for them.</p>
+  <p>Eleven sketches following Paul McWhorter's Arduino course during the gap year. The numbered photographs are the repository copies. The four-bit build of lesson 2, and lessons 4 and 6, are documented in the repo but were never photographed, so the video and the sketches stand in for them.</p>
 
   <h3 class="wu-stage">1 · Blinking LEDs</h3>
   <figure>
-    <a class="ph-video" href="https://youtu.be/y-y6oTbItpY" target="_blank" rel="noopener" aria-label="Watch the blinking LED build on the Ruge Labs channel"><img src="../images/arduino/01-blinking-leds.jpeg" width="1280" height="576" alt="Arduino Uno with a breadboard, coloured LEDs and jumper wires"></a>
+    <a class="ph-video" href="https://youtu.be/y-y6oTbItpY" target="_blank" rel="noopener" aria-label="Watch the blinking LED build on the Ruge Labs channel"><img src="../images/arduino/01-blinking-leds.jpeg" width="576" height="1024" alt="Arduino Uno with a breadboard, coloured LEDs and jumper wires"></a>
     <figcaption>Lesson 1. Digital outputs on pins 13, 12 and 11, each with its own timing pattern. This is where the whole run started.</figcaption>
   </figure>
   <p class="wu-sketchname">Sketch — <code>1_blinking_leds.ino</code> · <a href="../documents/arduino-sketches/1_blinking_leds.ino" download>Download</a></p>
@@ -89,15 +84,11 @@ void loop() {
   <p>Three LEDs on pins 13, 12 and 11, each blinking on its own rhythm (one second, a tenth of a second, half a second). The first sketch of the run and the first thing that ever obeyed code I wrote.</p>
   <h3 class="wu-stage">2 · Four-bit binary counter</h3>
   <figure>
-    <a class="ph-video" href="https://youtu.be/a0Opr0JLVPk" target="_blank" rel="noopener" aria-label="Watch the two-bit binary counter build on the Ruge Labs channel"><img src="../images/arduino/two-bit-binary-counter.jpeg" width="1600" height="1200" loading="lazy" alt="The two-bit binary counter, two LEDs as the two bits, on a breadboard photographed on a keyboard"></a>
-    <figcaption>The two-bit binary counter, two LEDs as the two bits, photographed on a keyboard.</figcaption>
+    <a class="ph-video" href="https://youtu.be/a0Opr0JLVPk" target="_blank" rel="noopener" aria-label="Watch the two-bit binary counter build on the Ruge Labs channel"><img src="../images/arduino/two-bit-binary-counter.jpeg" width="1200" height="1600" loading="lazy" alt="The two-bit binary counter, two LEDs as the two bits on a breadboard, beside a keyboard"></a>
+    <figcaption>The two-bit binary counter, two LEDs as the two bits, beside a keyboard. The rehearsal before the four-bit build.</figcaption>
   </figure>
-  <p>Counting 0 to 3 with two LEDs on pins 8 and 9. The two-bit counter is the small rehearsal for the course counter below.</p>
-  <figure>
-    <a class="ph-video" href="https://youtu.be/-F1eAVhAcW0" target="_blank" rel="noopener" aria-label="Watch the four-bit binary counter count 0 to 15 on the Ruge Labs channel"><img src="../images/arduino/four-bit-binary-counter.jpeg" width="1280" height="960" loading="lazy" alt="The four-bit binary counter, four red LEDs as the four bits, over a notebook with handwritten notes"></a>
-    <figcaption>The four-bit binary counter, four red LEDs as the four bits, notebook beside it.</figcaption>
-  </figure>
-  <p class="wu-sketchname">Sketch — <code>2_binary_counter_with_leds_4bit.ino</code> · <a href="../documents/arduino-sketches/2_binary_counter_with_leds_4bit.ino" download>Download</a></p>
+  <p>Counting 0 to 3 with two LEDs on pins 8 and 9. The two-bit counter is the small rehearsal for the four-bit build in the sketch below.</p>
+  <p class="wu-sketchname">Sketch — <code>2_binary_counter_with_leds_4bit.ino</code> · <a href="../documents/arduino-sketches/2_binary_counter_with_leds_4bit.ino" download>Download</a> · <a href="https://youtu.be/-F1eAVhAcW0" target="_blank" rel="noopener">Watch the four-bit build count 0 to 15 ↗</a></p>
   <details class="code-fold"><summary>Show the sketch</summary>
   <pre class="tree">//Declare pins and make it a habit to do so as it makes it easier to change pins.
 //Each pin represents the port number in which you are going to use.
@@ -259,7 +250,10 @@ delay(1000);
   </details>
   <p>Four LEDs on pins 2 to 5 count 0 to 15 in binary. The closing comments are the real lesson. The delays were hard-coded numbers repeated sixteen times, so changing the speed meant changing every one of them. The note I left myself was to declare a waittime variable instead.</p>
   <h3 class="wu-stage">3 · Five-bit binary counter</h3>
-  <p class="muted">No photograph of the five-bit build survives in the album. The sketch below documents it.</p>
+  <figure>
+    <img src="../images/arduino/five-bit-binary-counter.jpeg" width="1280" height="960" loading="lazy" alt="The five-bit binary counter, five LEDs with series resistors on a breadboard over a handwritten notebook">
+    <figcaption>Lesson 3. Five LEDs on pins 2 to 6, each with its series resistor, counting 0 to 31.</figcaption>
+  </figure>
   <p class="wu-sketchname">Sketch — <code>3_binary_counter_with_leds_5bit.ino</code> · <a href="../documents/arduino-sketches/3_binary_counter_with_leds_5bit.ino" download>Download</a></p>
   <details class="code-fold"><summary>Show the sketch</summary>
   <pre class="tree">  int pin2=2;
@@ -618,7 +612,7 @@ void loop() {
   <p>Pin 9 fades between brightness levels with analogWrite. Zero is zero volts and 255 is five volts, with a bright, a medium and a low level played in a loop. No photograph survives for this one either.</p>
   <h3 class="wu-stage">5 · Analog read</h3>
   <figure>
-    <img src="../images/arduino/05-analog-read.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno powered on with its L and ON LEDs lit, connected to a breadboard with two resistors">
+    <img src="../images/arduino/05-analog-read.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Uno powered on with its L and ON LEDs lit, connected to a breadboard with two resistors">
     <figcaption>Lesson 5. The Uno powered up beside the divider on the breadboard. The L and ON LEDs are lit, the Serial Monitor is doing the talking.</figcaption>
   </figure>
   <p class="wu-sketchname">Sketch — <code>5_AnalogRead.ino</code> · <a href="../documents/arduino-sketches/5_AnalogRead.ino" download>Download</a></p>
@@ -686,7 +680,7 @@ void loop() {
   <p>A counting J printed through Serial.print and Serial.println at 9600 baud, the smallest possible proof that the board and the laptop were actually talking. No photograph survives.</p>
   <h3 class="wu-stage">7 · Potentiometer analog read</h3>
   <figure>
-    <img src="../images/arduino/07-potentiometer-analog-read.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno on a breadboard wired to a potentiometer, sitting on a yellow sheet of paper">
+    <img src="../images/arduino/07-potentiometer-analog-read.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Uno on a breadboard wired to a potentiometer, sitting on a yellow sheet of paper">
     <figcaption>Lesson 7. The potentiometer on A2, turning the dial to move the voltage.</figcaption>
   </figure>
   <figure>
@@ -721,7 +715,7 @@ void loop() {
   <p>The potentiometer on A2 with the voltage computed the same way as lesson 5 and printed with the words The voltage is. The two photographs are the circuit and its output side by side.</p>
   <h3 class="wu-stage">8 · If statements</h3>
   <figure>
-    <img src="../images/arduino/08-if-statements.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno on a breadboard with a potentiometer and an LED, wired over a keyboard">
+    <img src="../images/arduino/08-if-statements.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Uno on a breadboard with a potentiometer and an LED, beside a keyboard">
     <figcaption>Lesson 8. The potentiometer circuit from lesson 7 with one LED added. The LED lights when the reading passes 4.0 V.</figcaption>
   </figure>
   <p class="wu-sketchname">Sketch — <code>8_if_statements.ino</code> · <a href="../documents/arduino-sketches/8_if_statements.ino" download>Download</a></p>
@@ -766,12 +760,8 @@ delay(wait);
   <h3 class="wu-stage">9 · If statements with three LEDs</h3>
   <p>The three coloured LEDs, red, yellow and green, became a traffic light set, the way Paul McWhorter builds them in his course.</p>
   <figure>
-    <img src="../images/arduino/09-if-statements-three-leds.jpeg" width="1280" height="720" loading="lazy" alt="Three coloured LEDs, red, yellow and green, wired as traffic lights the way Paul McWhorter builds them, with a potentiometer on a wooden desk">
+    <img src="../images/arduino/09-if-statements-three-leds.jpeg" width="720" height="1280" loading="lazy" alt="Three coloured LEDs, red, yellow and green, wired as traffic lights the way Paul McWhorter builds them, with a potentiometer on a wooden desk">
     <figcaption>The three coloured LEDs, red, yellow and green, wired as traffic lights the way Paul McWhorter builds them in his course.</figcaption>
-  </figure>
-  <figure>
-    <img src="../images/arduino/09-three-leds-alt-angle.jpeg" width="1280" height="720" loading="lazy" alt="The traffic light build from another angle, Paul McWhorter&#x27;s lesson open on the laptop behind">
-    <figcaption>The traffic light build from another angle, Paul McWhorter&#x27;s lesson open on the laptop behind.</figcaption>
   </figure>
   <p class="wu-sketchname">Sketch — <code>9_if_statements_three_leds.ino</code> · <a href="../documents/arduino-sketches/9_if_statements_three_leds.ino" download>Download</a></p>
   <details class="code-fold"><summary>Show the sketch</summary>
@@ -832,7 +822,7 @@ delay(wait);
   <p>Red above 4 V, yellow between 3 and 4 V, green below 3 V. Three thresholds on one reading, and the sketch that made the if statement feel ordinary.</p>
   <h3 class="wu-stage">10 · Dimmable LEDs</h3>
   <figure>
-    <img src="../images/arduino/10-dimmable-leds.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno wired to a breadboard with a potentiometer and a single red LED on a wooden desk">
+    <img src="../images/arduino/10-dimmable-leds.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Uno wired to a breadboard with a potentiometer and a single red LED on a wooden desk">
     <figcaption>Lesson 10. The potentiometer becomes a dimmer. analogWrite scales the dial to 0 through 255.</figcaption>
   </figure>
   <p class="wu-sketchname">Sketch — <code>10_dimmable_LEDS.ino</code> · <a href="../documents/arduino-sketches/10_dimmable_LEDS.ino" download>Download</a></p>
@@ -867,7 +857,7 @@ void loop() {
   <p>analogWrite with a value scaled from the potentiometer, (255.0 / 1023.0) × potVal. Turning the dial dims the LED instead of switching it, the lesson 4 and lesson 7 halves finally meeting.</p>
   <h3 class="wu-stage">11 · For loops</h3>
   <figure>
-    <img src="../images/arduino/11-for-loop-two-leds.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno wired to a breadboard with two LEDs and series resistors on a wooden desk">
+    <img src="../images/arduino/11-for-loop-two-leds.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Uno wired to a breadboard with two LEDs and series resistors on a wooden desk">
     <figcaption>Lesson 11. Three yellow blinks then five red blinks, driven by two for loops instead of repeated code.</figcaption>
   </figure>
   <p class="wu-sketchname">Sketch — <code>11_ForLoop_two_leds.ino</code> · <a href="../documents/arduino-sketches/11_ForLoop_two_leds.ino" download>Download</a></p>
@@ -908,16 +898,12 @@ delay(one);
   <h2>Beyond the course, from the same period</h2>
   <p>The course run above is not the whole Arduino period. These builds sit alongside it, and none of them are in the lesson repo. The 8-pin DIP flasher came from learning 555-style timing circuits before finishing the course.</p>
   <figure>
-    <img src="../images/arduino/uno-breadboard-powered.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno powered on via USB, lying on a yellow sheet of paper next to a breadboard with two resistors">
-    <figcaption>Workbench shot from the course. The Uno powered up beside the breadboard.</figcaption>
-  </figure>
-  <figure>
-    <img src="../images/arduino/uno-lcd-seven-segment.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Uno wired to a breadboard carrying a 16 by 2 character LCD with a blue backlight and a red 7-segment display showing 1, over a keyboard">
+    <img src="../images/arduino/uno-lcd-seven-segment.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Uno wired to a breadboard carrying a 16 by 2 character LCD with a blue backlight and a red 7-segment display showing 1, on a desk beside a keyboard">
     <figcaption>Arduino build driving a 16×2 character LCD with a blue backlight and a red 7-segment display showing 1.</figcaption>
   </figure>
   <figure>
-    <img src="../images/arduino/mega-led-keyboard.jpeg" width="1280" height="720" loading="lazy" alt="Arduino Mega 2560 on a laptop keyboard, wired to two breadboards with red and yellow LEDs lit">
-    <figcaption>Arduino Mega 2560 wired to two breadboards with red and yellow LEDs.</figcaption>
+    <img src="../images/arduino/mega-led-keyboard.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Mega 2560 beside a laptop keyboard, wired to two breadboards with red and yellow LEDs lit">
+    <figcaption>Arduino Mega 2560 wired to two breadboards with red and yellow LEDs, beside the laptop keyboard.</figcaption>
   </figure>
   <figure>
     <img src="../images/arduino/timer-ic-flasher-white-led.jpeg" width="1280" height="720" loading="lazy" alt="Breadboard with an 8-pin DIP IC, potentiometer, diode, resistors, capacitors and a white LED, on a gold cloth">

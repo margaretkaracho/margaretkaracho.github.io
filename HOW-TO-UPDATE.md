@@ -74,11 +74,11 @@ Do not edit `portfolio-preview.html` by hand. It is a generated single-file snap
 Every CSS and JavaScript reference carries a version stamp like:
 
 ```html
-<link rel="stylesheet" href="styles.css?v=2026-11-19r">
-<script src="script.js?v=2026-11-19r"></script>
+<link rel="stylesheet" href="styles.css?v=2026-12-15c">
+<script src="script.js?v=2026-12-15c"></script>
 ```
 
-**Bump the stamp every time an asset changes.** Pick the next letter or date, for example `?v=2026-11-19r` → `?v=2026-11-19s`, and replace it on every reference in `index.html` and every `projects/*.html` page. If you do not bump it, the browser can keep serving the old file, and the change looks like it never happened.
+**Bump the stamp every time an asset changes.** Pick the next letter or date, for example `?v=2026-12-15c` → `?v=2026-12-15d`, and replace it on every reference in `index.html` and every `projects/*.html` page. If you do not bump it, the browser can keep serving the old file, and the change looks like it never happened.
 
 Never rely on "clear your cache" as the fix. Bump `?v=`.
 

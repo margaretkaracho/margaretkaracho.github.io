@@ -1,5 +1,23 @@
 # Changelog, Margaret Karacho: Career Portfolio
 
+## 2026-12-15 (second pass) · Hero tagline trimmed, Arduino photographs set upright and relabelled
+
+**Goal** — remove the irrelevant items from the hero line above the contact buttons, and fix the Arduino photographs that looked out of place (sideways copies, bad crops) and the captions that did not match the Arduino-Embedded-Foundations repo.
+
+### What changed
+1. **Hero line** now reads `Embedded Systems · IoT`; "EEE student at JKUAT", "Linux" and "Systems Engineering" are gone. The line was also painted behind the banner (`.banner-wrap` is positioned, `.hero-under` was not), so it never showed on desktop; `.hero-under` now sits above it.
+2. **Lesson photographs restored to the repo originals, upright** — `01-blinking-leds`, `05-analog-read`, `07-potentiometer-analog-read`, `08-if-statements`, `09-if-statements-three-leds`, `10-dimmable-leds` and `11-for-loop-two-leds` were stored rotated -90° with the photo lying sideways; they are the repo copies again. `two-bit-binary-counter`, `uno-lcd-seven-segment` and `mega-led-keyboard` were rotated 90° upright, and the black letterbox bands on `01-blinking-leds` were trimmed.
+3. **`four-bit-binary-counter.jpeg` renamed to `five-bit-binary-counter.jpeg`** — it is the repo's `3_binary_counter-5bit.jpeg` (five resistors, five LEDs). It now illustrates the five-bit lesson in the write-up, the gallery, the journey slideshow and the "Five-bit binary counter" lab-note photo list; the four-bit lesson keeps its sketch and carries a text link to the Ruge Labs video (`-F1eAVhAcW0`). The intro no longer claims the five-bit build was never photographed.
+4. **Duplicates removed** — `09-three-leds-alt-angle.jpeg` (near-duplicate of lesson 9, with a false "Paul McWhorter's lesson open on the laptop behind" caption) and `uno-breadboard-powered.jpeg` (near-duplicate of lesson 5, captioned "Workbench shot from the course") are deleted and no longer displayed.
+5. **Captions corrected** — "photographed on a keyboard" → "beside a keyboard", "notebook beside it" → on a breadboard over the notebook, keyboard wording on the Mega and LCD shots fixed, and the write-up no longer says the photos are byte-identical to the repo.
+6. **Card cover and lab-note thumb** for the Arduino entry now use the landscape five-bit counter photo instead of the portrait lesson-1 shot, which the 3:2 and 16:10 `cover` windows cropped into an unreadable close-up.
+7. **Write-up figures** are centred and capped at `78vh` height (`.wu figure img`) so the portrait lesson photos no longer fill several screens.
+8. **Cache stamps** bumped from `?v=2026-11-19r` to `?v=2026-12-15c` on every CSS/JS reference; `HOW-TO-UPDATE.md` example updated to match.
+
+**Note:** `photo-crops.json` stays `{}`; the corrections were made to the image files themselves, following the repo originals. `portfolio-preview.html` remains the stale 33 MB snapshot.
+
+---
+
 ## 2026-12-15 · Bring the live site up to the latest package
 
 **Goal** — apply every change listed in the handoff brief, including the files and behaviours that never reached the live site.

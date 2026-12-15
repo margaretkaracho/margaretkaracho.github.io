@@ -210,9 +210,9 @@ const JOURNEY = [
       {
         src: "images/arduino/01-blinking-leds.jpeg", alt: "Lesson 1, Arduino Uno with a breadboard, coloured LEDs and jumper wires", video: "https://youtu.be/y-y6oTbItpY"
       }, {
-        src: "images/arduino/two-bit-binary-counter.jpeg", alt: "The two-bit binary counter, two LEDs as the two bits, on a breadboard photographed on a keyboard", video: "https://youtu.be/a0Opr0JLVPk"
+        src: "images/arduino/two-bit-binary-counter.jpeg", alt: "The two-bit binary counter, two LEDs as the two bits on a breadboard, beside a keyboard", video: "https://youtu.be/a0Opr0JLVPk"
       }, {
-        src: "images/arduino/four-bit-binary-counter.jpeg", alt: "The four-bit binary counter, four red LEDs as the four bits, on the notebook with handwritten notes", video: "https://youtu.be/-F1eAVhAcW0"
+        src: "images/arduino/five-bit-binary-counter.jpeg", alt: "The five-bit binary counter, five LEDs and series resistors on a breadboard over a handwritten notebook"
       }, {
         src: "images/arduino/05-analog-read.jpeg", alt: "Lesson 5, Arduino Uno powered on with its L and ON LEDs lit, connected to a breadboard with two resistors"
       }, {
@@ -220,21 +220,17 @@ const JOURNEY = [
       }, {
         src: "images/arduino/07-potentiometer-serial-monitor.jpeg", alt: "Lesson 7, laptop screen showing the Arduino IDE Serial Monitor printing lines of potentiometer voltage readings"
       }, {
-        src: "images/arduino/08-if-statements.jpeg", alt: "Lesson 8, Arduino Uno on a breadboard with a potentiometer and an LED, wired over a keyboard"
+        src: "images/arduino/08-if-statements.jpeg", alt: "Lesson 8, Arduino Uno on a breadboard with a potentiometer and an LED, beside a keyboard"
       }, {
         src: "images/arduino/09-if-statements-three-leds.jpeg", alt: "Three coloured LEDs, red, yellow and green, wired as traffic lights the way Paul McWhorter builds them, with a potentiometer on a wooden desk"
-      }, {
-        src: "images/arduino/09-three-leds-alt-angle.jpeg", alt: "The traffic light build from another angle, Paul McWhorter's lesson open on the laptop behind"
       }, {
         src: "images/arduino/10-dimmable-leds.jpeg", alt: "Lesson 10, Arduino Uno wired to a breadboard with a potentiometer and a single red LED on a wooden desk"
       }, {
         src: "images/arduino/11-for-loop-two-leds.jpeg", alt: "Lesson 11, Arduino Uno wired to a breadboard with two LEDs and series resistors on a wooden desk"
       }, {
-        src: "images/arduino/uno-breadboard-powered.jpeg", alt: "Beyond the course, Arduino Uno powered on via USB, lying on a yellow sheet of paper next to a breadboard with two resistors"
+        src: "images/arduino/uno-lcd-seven-segment.jpeg", alt: "Beyond the course, Arduino Uno wired to a breadboard carrying a 16 by 2 character LCD with a blue backlight and a red 7-segment display showing 1, on a desk beside a keyboard"
       }, {
-        src: "images/arduino/uno-lcd-seven-segment.jpeg", alt: "Beyond the course, Arduino Uno wired to a breadboard carrying a 16 by 2 character LCD with a blue backlight and a red 7-segment display showing 1, over a keyboard"
-      }, {
-        src: "images/arduino/mega-led-keyboard.jpeg", alt: "Beyond the course, Arduino Mega 2560 on a laptop keyboard, wired to two breadboards with red and yellow LEDs lit"
+        src: "images/arduino/mega-led-keyboard.jpeg", alt: "Beyond the course, Arduino Mega 2560 beside a laptop keyboard, wired to two breadboards with red and yellow LEDs lit"
       }, {
         src: "images/arduino/timer-ic-flasher-white-led.jpeg", alt: "Beyond the course, breadboard with an 8-pin DIP IC, potentiometer, diode, resistors, capacitors and a white LED, on a gold cloth"
       }, {
