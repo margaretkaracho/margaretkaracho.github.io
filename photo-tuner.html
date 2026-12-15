@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>Photo Tuner · Margaret Karacho</title>
+  <meta name="description" content="A local tool for framing the photographs on the portfolio. Drag, zoom and rotate, then export photo-crops.json.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2026-11-19r">
+  <style>
+    .tuner { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 1.2rem; align-items: start; margin: 1.4rem 0 2.4rem; }
+    @media (max-width: 860px) { .tuner { grid-template-columns: 1fr; } }
+    .tuner-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; }
+    .tuner-panel h2 { margin: 0 0 .6rem; font-size: 1rem; }
+    .tuner label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin: .8rem 0 .25rem; }
+    .tuner select, .tuner input[type="text"], .tuner input[type="number"] {
+      width: 100%; font: inherit; font-size: .9rem; padding: .5rem .6rem; border: 1px solid var(--line);
+      border-radius: 8px; background: #fff; color: var(--ink);
+    }
+    .tuner .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
+    .tuner .row > * { flex: 1 1 auto; }
+    .tuner .btn-dark, .tuner .btn-outline { margin-top: 0; text-align: center; justify-content: center; cursor: pointer; }
+    .tuner-stage-wrap { position: sticky; top: 96px; }
+    .tuner-stage {
+      position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: #dbe2e6;
+      border: 1px solid var(--line); border-radius: var(--radius); cursor: grab; touch-action: none;
+      box-shadow: var(--shadow);
+    }
+    .tuner-stage:active { cursor: grabbing; }
+    .tuner-stage img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: center; pointer-events: none; user-select: none; }
+    .tuner-hint { font-size: .82rem; color: var(--ink-2); margin: .6rem 0 0; }
+    .tuner-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin-top: .8rem; }
+    .tuner-values span { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .3rem .45rem; font-size: .74rem; text-align: center; }
+    .tuner-values b { display: block; font-size: .9rem; color: var(--accent-ink); }
+    .tuner-status { font-size: .82rem; color: var(--ink-2); margin-top: .6rem; min-height: 1.2em; }
+    .tuner-list { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .tuner-list button {
+      display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf1f3;
+      background: none; font: inherit; font-size: .82rem; padding: .45rem .55rem; cursor: pointer; color: var(--ink);
+    }
+    .tuner-list button:hover { background: #f9eeed; color: var(--accent-ink); }
+    .tuner-list button.is-on { background: #f9eeed; color: var(--accent-ink); font-weight: 700; }
+    .tuner-list small { display: block; color: var(--ink-2); font-weight: 400; font-size: .72rem; word-break: break-all; }
+    .tuner code { background: #fff; border: 1px solid var(--line); border-radius: 5px; padding: .05rem .3rem; font-size: .82em; }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Photo Tuner</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#all-projects">Projects</a>
+      <a href="index.html#journey">Journey</a>
+      <a href="index.html#lab-notes">Lab Notes</a>
+      <a href="photo-tuner.html" class="active" aria-current="page">Photo Tuner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1 class="h2" style="margin-top:1.6rem">Photo Tuner</h1>
+  <p class="skill-map-lede">Frame a photograph without editing the file. Drag to reposition, zoom, and rotate. The settings are saved in this browser and exported as <code>photo-crops.json</code>, which the site applies at runtime.</p>
+
+  <div class="tuner">
+    <aside class="tuner-panel">
+      <h2>Choose a photo</h2>
+      <label for="tuner-select">Portfolio photos</label>
+      <select id="tuner-select"></select>
+      <label for="tuner-path">Or type an image path</label>
+      <input type="text" id="tuner-path" placeholder="images/folder/photo.jpg" spellcheck="false">
+      <div class="row">
+        <button type="button" class="btn-outline" id="tuner-load">Load path</button>
+      </div>
+      <div class="tuner-list" id="tuner-list" aria-label="Edited photos"></div>
+      <div class="row">
+        <button type="button" class="btn-dark" id="tuner-export">Export photo-crops.json</button>
+      </div>
+      <div class="row">
+        <label class="btn-outline" for="tuner-import" style="margin:0;text-transform:none;letter-spacing:0;font-size:.9rem">Import photo-crops.json</label>
+        <input type="file" id="tuner-import" accept="application/json,.json" hidden>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-outline" id="tuner-reset">Reset this photo</button>
+      </div>
+      <p class="tuner-status" id="tuner-status" role="status" aria-live="polite"></p>
+      <p class="tuner-hint">Export, then commit <code>photo-crops.json</code> with the site. Nothing is uploaded from this page.</p>
+    </aside>
+
+    <div class="tuner-stage-wrap">
+      <div class="tuner-stage" id="tuner-stage" aria-label="Photo framing preview">
+        <img id="tuner-image" alt="Framing preview" draggable="false">
+      </div>
+
+      <div class="tuner-panel" style="margin-top:1rem">
+        <h2>Framing</h2>
+        <label for="tuner-zoom">Zoom <output id="tuner-zoom-out"></output></label>
+        <input type="range" id="tuner-zoom" min="1" max="3" step="0.01" value="1" style="width:100%">
+
+        <label for="tuner-rotate">Rotate <output id="tuner-rotate-out"></output></label>
+        <input type="range" id="tuner-rotate" min="-180" max="180" step="1" value="0" style="width:100%">
+        <div class="row">
+          <button type="button" class="btn-outline" data-rotate="-90">−90°</button>
+          <button type="button" class="btn-outline" data-rotate="90">+90°</button>
+        </div>
+
+        <div class="tuner-values" aria-live="polite">
+          <span>X<b id="tuner-x">0%</b></span>
+          <span>Y<b id="tuner-y">0%</b></span>
+          <span>Zoom<b id="tuner-z">1.00×</b></span>
+          <span>Rotate<b id="tuner-r">0°</b></span>
+        </div>
+        <p class="tuner-hint">The preview is the 3:2 project-card window. Galleries use a different crop, but the transform is the same.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-line">The work is the purpose · <span class="telos">TELOS</span></span>
+    <span class="footer-copy">© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
+    <a href="index.html">Back to the career portfolio ↑</a>
+  </div>
+</footer>
+
+<script src="projects.js?v=2026-11-19r"></script>
+<script src="journey.js?v=2026-11-19r"></script>
+<script>
+(function () {
+  'use strict';
+
+  const $ = (selector) => document.querySelector(selector);
+  const STORE = 'photo-crops-draft-v1';
+  const DEFAULTS = { x: 0, y: 0, zoom: 1, rotate: 0 };
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  const normalise = (path) => String(path || '').trim().replace(/^(?:\.\.?\/)+/, '').replace(/^\/+/, '');
+  const num = (value, fallback) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  };
+
+  const stage = $('#tuner-stage');
+  const img = $('#tuner-image');
+  const select = $('#tuner-select');
+  const pathInput = $('#tuner-path');
+  const list = $('#tuner-list');
+  const status = $('#tuner-status');
+  const zoomInput = $('#tuner-zoom');
+  const rotateInput = $('#tuner-rotate');
+
+  const photos = [];
+  const seen = new Set();
+  const add = (src, label) => {
+    const key = normalise(src);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    photos.push({ key, label: label || key });
+  };
+
+  if (typeof PROJECTS !== 'undefined' && Array.isArray(PROJECTS)) {
+    PROJECTS.forEach((p) => {
+      add(p.image, p.title);
+      (p.gallery || []).forEach((g) => add(typeof g === 'string' ? g : g.src, p.title));
+    });
+  }
+  if (typeof LAB_NOTES !== 'undefined' && Array.isArray(LAB_NOTES)) {
+    LAB_NOTES.forEach((n) => {
+      add(n.thumb, n.title);
+      (n.photos || []).forEach((ph) => add(ph.src, n.title));
+    });
+  }
+  if (typeof JOURNEY !== 'undefined' && Array.isArray(JOURNEY)) {
+    JOURNEY.forEach((s) => {
+      (s.photos || []).forEach((ph) => add(ph.src, s.stop));
+      (s.photoGroups || []).forEach((g) => (g.photos || []).forEach((ph) => add(ph.src, s.stop)));
+    });
+  }
+
+  const byKey = new Map(photos.map((p) => [p.key, p]));
+  let crops = {};
+  let current = '';
+  let state = Object.assign({}, DEFAULTS);
+
+  function readStore() {
+    try {
+      const raw = localStorage.getItem(STORE);
+      return raw ? JSON.parse(raw) : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function writeStore() {
+    try { localStorage.setItem(STORE, JSON.stringify(crops)); }
+    catch (error) { /* private mode, ignore */ }
+  }
+
+  function setStatus(message) {
+    status.textContent = message || '';
+  }
+
+  function updateControls() {
+    zoomInput.value = String(state.zoom);
+    rotateInput.value = String(state.rotate);
+    $('#tuner-zoom-out').textContent = state.zoom.toFixed(2) + '×';
+    $('#tuner-rotate-out').textContent = Math.round(state.rotate) + '°';
+    $('#tuner-x').textContent = Math.round(state.x) + '%';
+    $('#tuner-y').textContent = Math.round(state.y) + '%';
+    $('#tuner-z').textContent = state.zoom.toFixed(2) + '×';
+    $('#tuner-r').textContent = Math.round(state.rotate) + '°';
+  }
+
+  function apply() {
+    img.style.transform = 'translate(' + state.x + '%, ' + state.y + '%) scale(' + state.zoom + ') rotate(' + state.rotate + 'deg)';
+    updateControls();
+  }
+
+  function persist() {
+    crops[current] = { x: state.x, y: state.y, zoom: state.zoom, rotate: state.rotate };
+    const touched = Object.keys(crops).some((key) => {
+      const c = crops[key];
+      return c && (c.x || c.y || c.zoom !== 1 || c.rotate);
+    });
+    if (!touched) crops = {};
+    writeStore();
+    renderList();
+  }
+
+  function renderList() {
+    const keys = Object.keys(crops).sort();
+    if (!keys.length) {
+      list.innerHTML = '<p class="tuner-hint" style="padding:.55rem">No photo edited yet.</p>';
+      return;
+    }
+    list.innerHTML = keys.map((key) => {
+      const item = byKey.get(key);
+      const label = item ? item.label : key;
+      return '<button type="button" data-key="' + key.replace(/"/g, '&quot;') + '"' + (key === current ? ' class="is-on"' : '') + '>' +
+        label.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])) +
+        '<small>' + key.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])) + '</small></button>';
+    }).join('');
+  }
+
+  function choose(key, announce) {
+    current = normalise(key);
+    if (!current) return;
+    state = Object.assign({}, DEFAULTS, crops[current] || {});
+    img.src = current;
+    img.alt = 'Framing preview of ' + current;
+    pathInput.value = current;
+    if (select.value !== current) select.value = current;
+    if (!byKey.has(current)) {
+      byKey.set(current, { key: current, label: current });
+      const option = document.createElement('option');
+      option.value = current;
+      option.textContent = current;
+      select.appendChild(option);
+    }
+    apply();
+    renderList();
+    if (announce) setStatus('Editing ' + current);
+  }
+
+  function populate() {
+    select.innerHTML = photos.map((p) => '<option value="' + p.key.replace(/"/g, '&quot;') + '">' + p.label.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c])) + '</option>').join('');
+  }
+
+  function loadBaseline() {
+    return fetch('photo-crops.json', { cache: 'no-cache' })
+      .then((response) => (response.ok ? response.json() : {}))
+      .catch(() => ({}));
+  }
+
+  loadBaseline().then((baseline) => {
+    const stored = readStore();
+    crops = {};
+    [baseline, stored].forEach((set) => {
+      if (!set || typeof set !== 'object' || Array.isArray(set)) return;
+      Object.keys(set).forEach((key) => {
+        const value = set[key];
+        if (!value || typeof value !== 'object') return;
+        crops[normalise(key)] = {
+          x: num(value.x, 0),
+          y: num(value.y, 0),
+          zoom: num(value.zoom, 1),
+          rotate: num(value.rotate, 0)
+        };
+      });
+    });
+    populate();
+    renderList();
+    const first = crops[Object.keys(crops)[0]] ? Object.keys(crops)[0] : (photos[0] && photos[0].key);
+    if (first) choose(first, false);
+  });
+
+  select.addEventListener('change', () => choose(select.value, true));
+
+  $('#tuner-load').addEventListener('click', () => {
+    const key = normalise(pathInput.value);
+    if (!key) { pathInput.focus(); return; }
+    choose(key, true);
+    setStatus('Loaded ' + key);
+  });
+
+  pathInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') { event.preventDefault(); $('#tuner-load').click(); }
+  });
+
+  zoomInput.addEventListener('input', () => {
+    state.zoom = clamp(num(zoomInput.value, 1), 1, 3);
+    apply();
+    persist();
+  });
+
+  rotateInput.addEventListener('input', () => {
+    state.rotate = clamp(num(rotateInput.value, 0), -180, 180);
+    apply();
+    persist();
+  });
+
+  document.querySelectorAll('[data-rotate]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.rotate = clamp(state.rotate + Number(button.dataset.rotate), -180, 180);
+      apply();
+      persist();
+    });
+  });
+
+  let drag = null;
+  stage.addEventListener('pointerdown', (event) => {
+    if (!current) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: state.x, startY: state.y };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const box = stage.getBoundingClientRect();
+    state.x = clamp(drag.startX + ((event.clientX - drag.x) / box.width) * 100, -200, 200);
+    state.y = clamp(drag.startY + ((event.clientY - drag.y) / box.height) * 100, -200, 200);
+    apply();
+  });
+  const endDrag = (event) => {
+    if (!drag || (event && event.pointerId !== drag.id)) return;
+    drag = null;
+    persist();
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  $('#tuner-reset').addEventListener('click', () => {
+    if (!current) return;
+    delete crops[current];
+    state = Object.assign({}, DEFAULTS);
+    apply();
+    writeStore();
+    renderList();
+    setStatus('Reset ' + current);
+  });
+
+  $('#tuner-export').addEventListener('click', () => {
+    if (current) persist();
+    const ordered = {};
+    Object.keys(crops).sort().forEach((key) => {
+      const c = crops[key];
+      if (!c || (!c.x && !c.y && c.zoom === 1 && !c.rotate)) return;
+      ordered[key] = { x: Math.round(c.x), y: Math.round(c.y), zoom: Number(c.zoom.toFixed(3)), rotate: Math.round(c.rotate) };
+    });
+    const blob = new Blob([JSON.stringify(ordered, null, 2) + '\n'], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'photo-crops.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    setStatus('Exported photo-crops.json with ' + Object.keys(ordered).length + ' photo(s).');
+  });
+
+  $('#tuner-import').addEventListener('change', (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Not an object');
+        Object.keys(data).forEach((key) => {
+          const value = data[key] || {};
+          crops[normalise(key)] = {
+            x: num(value.x, 0),
+            y: num(value.y, 0),
+            zoom: num(value.zoom, 1),
+            rotate: num(value.rotate, 0)
+          };
+        });
+        writeStore();
+        renderList();
+        if (current) choose(current, false);
+        setStatus('Imported ' + Object.keys(data).length + ' photo(s).');
+      } catch (error) {
+        setStatus('That file is not valid photo-crops.json.');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  });
+
+  list.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-key]');
+    if (button) choose(button.dataset.key, true);
+  });
+
+  const year = $('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
