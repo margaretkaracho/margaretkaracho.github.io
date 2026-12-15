@@ -19,7 +19,8 @@
                Use these exact names, in any order. A project may have several:
                "Systems Engineering" | "Embedded Systems" |
                "Electrical Engineering" | "Linux & Infrastructure" |
-               "IoT & Connectivity" | "Software Development"
+               "IoT & Connectivity" | "Software Development" |
+               "Fabrication & Manufacturing"
                Clicking a Technical Core card filters the project grid by core.
      title     name shown on the card and in the pop-up
      tag       small label on the photo, e.g. "Embedded · IoT"

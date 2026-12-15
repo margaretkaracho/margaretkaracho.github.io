@@ -568,8 +568,12 @@
       const JOURNEY_CHIP_LABELS = { malito: 'My first project' };
       return p ? `<button class="chip" type="button" data-open-project="${esc(pid)}">${esc(JOURNEY_CHIP_LABELS[pid] || p.title)} <span aria-hidden="true">↗</span></button>` : '';
     }).join('');
-    const linkChips = (s.links || []).map((l) => `<a class="chip" href="${esc(l.href)}"${linkAttrs(l.href)}>${esc(l.label)}${linkMark(l.href)}</a>`).join('');
+    const chipLink = (l) => `<a class="chip" href="${esc(l.href)}"${linkAttrs(l.href)}>${esc(l.label)}${linkMark(l.href)}</a>`;
+    const journeyLinks = Array.isArray(s.links) ? s.links : [];
+    const externalChips = journeyLinks.filter((l) => /^https?:\/\//i.test(l.href || '')).map(chipLink).join('');
+    const internalChips = journeyLinks.filter((l) => !/^https?:\/\//i.test(l.href || '')).map(chipLink).join('');
     const labChip = s.lab ? `<a class="chip" href="#note-${esc(s.lab.id)}">${esc(s.lab.label)}</a>` : '';
+    const labChips = internalChips + labChip;
     const stopGallery = photoGroupsHTML(s);
     const docs = (s.documents || []).map((d) => {
       const isRequest = /^mailto:/.test(d.href || '');
@@ -609,8 +613,9 @@
         <aside class="stop-side">
           <p class="org-line">${org}</p>
           ${projectChips ? `<h4>Related projects</h4><div class="chips">${projectChips}</div>` : ''}
-          ${(linkChips || labChip) ? `<h4>Links</h4><div class="chips">${linkChips}${labChip}</div>` : ''}
-          ${docs ? `<h4>Documents</h4><div class="doc-links">${docs}</div>` : ''}
+          ${labChips ? `<h4>Related lab notes</h4><div class="chips">${labChips}</div>` : ''}
+          ${externalChips ? `<h4>External link</h4><div class="chips">${externalChips}</div>` : ''}
+          ${docs ? `<h4>Supporting documents</h4><div class="doc-links">${docs}</div>` : ''}
         </aside>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 Static personal portfolio for Margaret Karacho. Plain HTML/CSS/JS, served by GitHub Pages from the repo root of `main` (`margaretkaracho.github.io`). No package manager, build step, test suite, or CI. Pushing to `main` publishes the live site. Keep `.nojekyll`.
 
-`README.md` explains the intended editorial workflow; `CHANGELOG.md` and `MISSING-INFO.md` are long, partly historical records. When they disagree with the code, trust the code.
+`HOW-TO-UPDATE.md` explains the editorial workflow; `README.md` is intentionally empty (the owner cleared it on Dec 15 2026). `CHANGELOG.md` and `MISSING-INFO.md` are long, partly historical records. When they disagree with the code, trust the code.
 
 ## Run and verify
 
