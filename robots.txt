@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /photo-tuner.html
 Disallow: /portfolio-preview.html
-Sitemap: https://github.io
+Sitemap: https://github.io/sitemap.xml

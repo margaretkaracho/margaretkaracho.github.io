@@ -1,8 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org">
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://github.io/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://github.io/projects/arduino-foundations.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://github.io/projects/dual-boot.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://github.io/projects/malito-v1.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://github.io/projects/ventoy-usb.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
