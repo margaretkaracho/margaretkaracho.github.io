@@ -1,5 +1,18 @@
 # Changelog, Margaret Karacho: Career Portfolio
 
+## 2026-12-24 (Phase 3) · Lightbox cleanup, unified `@graph` schema and `llms.txt`
+
+**Goal** — complete the Phase 3 polish from `SEO-AND-ARCHITECTURE.md`: prevent the empty lightbox image from requesting the homepage, consolidate homepage structured data and provide a plain-text site summary for language models.
+
+### What changed
+1. **Lightbox `<img>`** — removed the initial `src=""` from `#lightbox-img` in `index.html`; `script.js` sets `src` only when a gallery thumbnail opens the lightbox, so crawlers and browsers never request the homepage as an image.
+2. **Homepage JSON-LD** — replaced the standalone `Person` block with one valid `@graph` containing `Person` (`#person`, real GitHub/LinkedIn `sameAs` profiles, `knowsAbout`), `ProfilePage` (`#webpage`, pointing to `#person`) and an `ItemList` of all six standalone project write-up URLs.
+3. **`llms.txt`** — added a concise Markdown-style plain-text summary of Margaret Wanja Karacho's background, JKUAT BSc Electrical and Electronic Engineering studies, Technical Director role at RUGE LABS, AWS Certified Cloud Practitioner certification, and direct URLs to all six project pages and three lab notes.
+4. **Cache stamps** — bumped CSS/JS references from `?v=2026-12-24c` to `?v=2026-12-24d` across the live HTML pages (the stale `portfolio-preview.html` snapshot was left untouched).
+5. **Verification** — HTML nesting, JSON-LD parsing, internal links/assets, JavaScript syntax, sitemap and local HTTP serving all pass.
+
+---
+
 ## 2026-12-24 · SEO and multi-page architecture: project write-ups, canonical metadata and 404
 
 **Goal** — implement the `SEO-AND-ARCHITECTURE.md` blueprint: dedicated write-up pages for the Cooking Oil ATM and Kids Tracker, crawler-visible project links, consistent canonical metadata, a complete sitemap and a custom 404 page.

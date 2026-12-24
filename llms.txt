@@ -1,0 +1,26 @@
+# Margaret Karacho — Career Portfolio
+
+> Margaret Wanja Karacho (Margaret Karacho) is a final-year Electrical and Electronic Engineering student at Jomo Kenyatta University of Agriculture and Technology (JKUAT) in Juja, Kenya, and Technical Director at RUGE LABS. Her portfolio documents embedded systems, ESP32, IoT, KiCad PCB design, Linux, systems engineering and industrial automation work.
+
+## Background
+
+Margaret Wanja Karacho is pursuing a BSc Electrical and Electronic Engineering degree (Bachelor of Science) at JKUAT (expected August 2027). She serves as Technical Director at RUGE LABS. Her experience includes industrial attachments and practical projects across embedded systems, electronics, electrical installations, Linux infrastructure and fabrication. She is an AWS Certified Cloud Practitioner (certified June 2025) and a self-taught Arduino and embedded-systems builder.
+
+Portfolio: https://margaretkaracho.github.io/
+GitHub: https://github.com/margaretkaracho
+LinkedIn: https://www.linkedin.com/in/margaret-karacho-106579227/
+
+## Projects
+
+- [Cooking Oil ATM](https://margaretkaracho.github.io/projects/cooking-oil-atm.html) — ESP32 vending machine with I²C LCD, keypad, RFID, flow sensor, relay control, KiCad multi-rail supply and M-Pesa Daraja via Cloudflare Workers.
+- [Light and Hope Kids Tracker Prototype](https://margaretkaracho.github.io/projects/kids-tracker.html) — ESP32-S GPS tracker prototype with OLED display, hold-to-activate SOS, TP4056 LiPo charging and ADC battery monitoring.
+- [Project Malito v1](https://margaretkaracho.github.io/projects/malito-v1.html) — ESP32 irrigation prototype for an academic course requirement, with sensors, relays, LCD, Blynk and automated/manual modes.
+- [Arduino & Microcontroller Fundamentals](https://margaretkaracho.github.io/projects/arduino-foundations.html) — self-taught Arduino course write-up covering GPIO, counters, analog input, PWM, conditionals and loops.
+- [The dual-boot that fought back](https://margaretkaracho.github.io/projects/dual-boot.html) — Ubuntu and Windows dual-boot troubleshooting, GRUB recovery, partition isolation and Kali Linux sandbox setup.
+- [Ventoy Multiboot USB Toolkit](https://margaretkaracho.github.io/projects/ventoy-usb.html) — planned multiboot USB toolkit architecture for OS recovery and firmware analysis.
+
+## Lab Notes
+
+- [The dual-boot that fought back](https://margaretkaracho.github.io/lab-notes/dual-boot-workstation.html) — Linux lab note on partitioning, GRUB, file-system conflicts and a Kali sandbox.
+- [The first Arduino kit and microcontroller fundamentals](https://margaretkaracho.github.io/lab-notes/first-arduino-kit.html) — notes on the first Arduino kit and foundational embedded C++ bring-up.
+- [The first 3D print, at Simple Electrics](https://margaretkaracho.github.io/lab-notes/first-3d-print.html) — FDM slicing in PrusaSlicer, bed leveling, filament extrusion and mechanical prototyping notes.
