@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /photo-tuner.html
+Disallow: /portfolio-preview.html
 Sitemap: https://github.io
