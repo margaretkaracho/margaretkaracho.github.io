@@ -1,0 +1,5 @@
+
+# Local agent instructions & temporary backups
+SEO-AND-ARCHITECTURE.md
+*.bak
+.DS_Store

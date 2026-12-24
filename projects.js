@@ -93,7 +93,7 @@ const PROJECTS = [
       "Soil moisture, TDS water-quality, DHT11 temperature/humidity and ultrasonic tank-level sensing on a NodeMCU-32S.", "Automatic irrigation across five crop moisture profiles (cactus to spinach): the pump and solenoid valve switch on when the soil is dry and off at the target moisture.", "Dual flow sensors compare water pumped with water reaching the crops, with a live total-usage calculation.", "Blynk app and web dashboard: manual, automatic and drain/maintenance modes.", "Sensor health checks flag faulty sensors; a buzzer signals faults; a 16×2 I²C LCD shows local status.", "Firmware in C++ (Arduino framework), built with PlatformIO under Linux.", "Basis of the proposed final-year project, Malito v2: Precision Irrigation of Saline Soils in Coastal Kenya (PLC-based multi-zone irrigation with salinity monitoring). The proposal is not yet approved by the supervisor."
     ], stack: ["ESP32 NodeMCU-32S", "Blynk", "PlatformIO", "C++", "DHT11", "TDS sensor", "YF-S201 flow sensors", "HC-SR04", "Relay module", "16×2 I²C LCD"], journey: "malito", link: "projects/malito-v1.html", repo: ""
   }, {
-    id: "oil-atm", category: "Attachment", context: "Fourth-Year Industrial Attachment - Simple Electrics", cores: ["Embedded Systems", "IoT & Connectivity"], title: "Cooking Oil ATM", tag: "Embedded · Payments", date: "Jul – Sep 2026 · Simple Electrics", status: "Product built", featured: true, image: "", gallery: [
+    id: "oil-atm", category: "Attachment", context: "Fourth-Year Industrial Attachment - Simple Electrics", cores: ["Embedded Systems", "IoT & Connectivity"], title: "Cooking Oil ATM", tag: "Embedded · Payments", date: "Jul – Sep 2026 · Simple Electrics", status: "Product built", featured: true, image: "images/oil-atm/oil-atm-finished-machine.jpg", gallery: [
       {
         src: "images/oil-atm/oil-atm-finished-machine.jpg", alt: "Finished Cooking Oil ATM with Simple Electrics branding, top-mounted control panel and measuring cup", caption: "The finished Cooking Oil ATM: Simple Electrics branding, the top-mounted control panel and the measuring cup on its shelf. Photographed in the attachment workshop."
       }, {
@@ -115,9 +115,9 @@ const PROJECTS = [
       }
     ], summary: "ESP32 vending machine for cooking oil, made to completion at Simple Electrics: keypad, RFID, flow-metered dispensing, relay-controlled pump and heater, and M-Pesa payment.", details: [
       "I²C LCD and 4×4 keypad user interface; RFID for registered customers.", "Flow sensors meter the dispensed volume; relays drive the pump and heater.", "M-Pesa payment integration through Cloudflare Workers.", "Designed the regulated power supply in KiCad: transformer isolation, rectification, and 12 V / 5 V / 3.3 V rails.", "Debugged firmware compilation, keypad mapping and hardware-integration issues.", "Photographs in the pop-up gallery document the build from plywood through bench calibration to the finished machine.", "Client firmware source, credentials and private account details are not published. Three terminal screenshots were excluded because they show command history, a development hostname, an ESP32 MAC address, or client code."
-    ], stack: ["ESP32", "KiCad", "RFID RC522", "Flow sensors", "Relays", "M-Pesa Daraja", "Cloudflare Workers"], journey: "simple-electrics", link: "", repo: ""
+    ], stack: ["ESP32", "KiCad", "RFID RC522", "Flow sensors", "Relays", "M-Pesa Daraja", "Cloudflare Workers"], journey: "simple-electrics", link: "projects/cooking-oil-atm.html", repo: ""
   }, {
-    id: "kids-tracker", category: "Attachment", context: "Fourth-Year Industrial Attachment - Simple Electrics", cores: ["Embedded Systems", "IoT & Connectivity"], title: "Light and Hope Kids Tracker Prototype", tag: "Embedded · GPS", date: "2026 · Simple Electrics", status: "Prototype", featured: true, image: "", gallery: [
+    id: "kids-tracker", category: "Attachment", context: "Fourth-Year Industrial Attachment - Simple Electrics", cores: ["Embedded Systems", "IoT & Connectivity"], title: "Light and Hope Kids Tracker Prototype", tag: "Embedded · GPS", date: "2026 · Simple Electrics", status: "Prototype", featured: true, image: "images/kids-tracker/tracker-enclosure.jpg", gallery: [
       {
         src: "images/kids-tracker/tracker-enclosure.jpg", alt: "Black enclosed Light and Hope tracker unit with OLED panel, push button, red switch and two indicator lamps", caption: "The assembled Light and Hope tracker: 'System: OK' and 'WiFi: Disconnected' on the OLED. Photographed against a cooking-oil crate on the bench."
       }, {
@@ -145,7 +145,7 @@ const PROJECTS = [
       }
     ], summary: "ESP32 GPS safety device for children, with location tracking and battery monitoring.", details: [
       "Built and soldered the prototype board.", "GPS module interfaced to the ESP32 for location reporting.", "Troubleshot the battery voltage-monitoring divider circuit.", "Bench photographs document the breadboard bring-up, strip-board build and the enclosed prototype; they are in the pop-up gallery.", "One live GPS coordinate display was deliberately obscured before publication; client designs and code stay out of this portfolio."
-    ], stack: ["ESP32", "GPS module", "Li-ion battery", "Soldering"], journey: "simple-electrics", link: "", repo: ""
+    ], stack: ["ESP32", "GPS module", "Li-ion battery", "Soldering"], journey: "simple-electrics", link: "projects/kids-tracker.html", repo: ""
   }, {
     id: "nas", category: "Learning", context: "AI-assisted infrastructure learning project", cores: ["Linux & Infrastructure"], title: "Linux Network-Attached Storage (NAS)", tag: "Linux · Infrastructure", date: "Target Dec 2026", status: "Proposed", featured: false, image: "images/linux/dell-inspiron-11-sticker.jpg", gallery: [
         {

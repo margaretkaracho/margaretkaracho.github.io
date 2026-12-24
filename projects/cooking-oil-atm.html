@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>Cooking Oil ATM · Margaret Karacho</title>
+  <meta name="description" content="Cooking Oil ATM: an ESP32 vending machine built to completion at Simple Electrics with an I²C LCD, 4×4 keypad, RC522 RFID, metered flow dispensing, relay-switched pump and heater, a KiCad isolated multi-rail power supply and M-Pesa payment through Cloudflare Workers.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=2026-12-24a">
+  <script src="../script.js?v=2026-12-24a" defer></script>
+  <link rel="canonical" href="https://margaretkaracho.github.io/projects/cooking-oil-atm.html">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Career Portfolio</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#all-projects" class="active" aria-current="page">Projects</a>
+      <a href="../index.html#journey">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#lab-notes">Lab Notes</a>
+      <a href="../index.html#about">About Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wu">
+  <a class="wu-back" href="../index.html#all-projects">← All projects</a>
+
+  <div class="wu-tags" aria-label="Tags">
+    <span>Embedded · Payments</span>
+    <span>ESP32 · Simple Electrics</span>
+    <span>Jul – Sep 2026 · Fourth-year attachment</span>
+    <span>Product built</span>
+  </div>
+
+  <h1>Cooking Oil ATM</h1>
+  <p class="wu-standfirst">An ESP32 vending machine for cooking oil, made to completion during my fourth-year industrial attachment at Simple Electrics. It meters oil by volume, takes payment through the M-Pesa Daraja API and switches a pump and heater through relays. This page documents the working machine; the client firmware, credentials and private account details stay out of the portfolio.</p>
+
+  <figure>
+    <img src="../images/oil-atm/oil-atm-finished-machine.jpg" width="899" height="1599" alt="Finished Cooking Oil ATM with Simple Electrics branding, top-mounted control panel and measuring cup">
+    <figcaption>The finished Cooking Oil ATM: Simple Electrics branding, the top-mounted control panel and the measuring cup on its shelf. Photographed in the attachment workshop.</figcaption>
+  </figure>
+
+  <h2>What it is</h2>
+  <p>The Cooking Oil ATM is a counter-top vending machine. A customer uses the control panel to select a volume of cooking oil, pays, and the machine dispenses the measured amount. It was built during the Simple Electrics industrial attachment, July – September 2026, and reached a finished, working product rather than a breadboard sketch.</p>
+  <p>The machine brings together several disciplines in one enclosure: the plywood cabinet and hopper, the control panel, the ESP32 firmware, the relay switching for the pump and heater, a regulated power supply designed in KiCad, and the payment flow. The photographs on this page run from the raw plywood stock through bench calibration to the finished unit.</p>
+
+  <h2>What the user can do</h2>
+  <ul>
+    <li>Read the price and the per-litre rate on the LCD. The photographed screen shows <strong>Price: 260 Ksh/L</strong>, with the running volume at <strong>R:0.0L</strong>.</li>
+    <li>Pick <strong>M-Pesa</strong>, <strong>Cash</strong> or <strong>Admin</strong> from the menu with the 4×4 keypad.</li>
+    <li>Use the 4×4 keypad and the red switch on the control panel.</li>
+    <li>Identify a registered customer with an RC522 RFID card.</li>
+    <li>Pay through M-Pesa, or use the other menu options shown on the LCD.</li>
+    <li>Have the dispensed volume measured by a Hall-effect flow sensor as the oil passes through the line.</li>
+  </ul>
+  <p>The “WiFi reads OFF” visible in the price-screen photograph is a status line on the display, not a claim about the machine's connectivity. The menu and the physical controls are the evidence shown here.</p>
+
+  <h2>ESP32 peripherals and control</h2>
+  <p>The machine is controlled by an ESP32. Each peripheral has a clear role in the user interface or the dispensing path:</p>
+  <table>
+    <thead><tr><th>Part</th><th>Interface</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>16×2 I²C LCD</td><td>I²C</td><td>Pricing, volume, calibration screens and status</td></tr>
+      <tr><td>4×4 keypad</td><td>GPIO matrix</td><td>Numeric entry and menu selection, with firmware debouncing</td></tr>
+      <tr><td>RC522 RFID reader</td><td>13.56 MHz SPI</td><td>Customer and admin authentication</td></tr>
+      <tr><td>Hall-effect flow sensor</td><td>GPIO interrupt</td><td>Meters dispensed oil by pulse counting and feeds the calibration routine</td></tr>
+      <tr><td>Relay module</td><td>GPIO output</td><td>Switches the pump and viscosity heater, with inductive flyback suppression</td></tr>
+      <tr><td>ESP32</td><td>Microcontroller</td><td>UI, flow counting, relay control and payment handling</td></tr>
+      <tr><td>Regulated power supply</td><td>KiCad design</td><td>Transformer-isolated 12 V, 5 V and 3.3 V rails</td></tr>
+    </tbody>
+  </table>
+  <p>The LCD presents pricing and the dispensed volume; the same controller supports the 16×2 or 20×4 I²C LCD class. The 4×4 matrix keypad handles numeric input and menu navigation, with key debouncing in firmware so a single press registers cleanly. The RC522 reader operates at 13.56 MHz over SPI for customer and admin authentication. Hall-effect flow pulses are counted in a GPIO interrupt so metering continues while the main loop handles the display and payment work. Firmware work also covered build errors, keypad mapping and hardware-integration issues before the controller went into its enclosure.</p>
+
+  <h2>The power supply in KiCad</h2>
+  <p>I designed the regulated multi-rail power supply in KiCad. The mains input is isolated by a transformer, then a full-wave bridge rectifier and bulk filtering produce the unregulated DC. The filtered supply feeds three regulated rails: <strong>12 V</strong> for the relays and auxiliary load, <strong>5 V</strong> for the LCD and flow sensor, and a <strong>3.3 V</strong> LDO for the ESP32 and RFID reader.</p>
+  <p>Transformer isolation separates the mains side from the low-voltage electronics, and the separate rails match the mixed voltage needs of a machine that has a microcontroller, low-voltage peripherals and relay-switched loads. The write-up records the supply architecture as designed; no KiCad schematic or PCB image is published on this page yet. The controller photographs show the physical result of the power and switching build: twin relays, screw-terminal blocks and the hand-wired stripboard inside the white enclosure.</p>
+
+  <h2>Relay switching for the pump and heater</h2>
+  <p>The pump and the viscosity heater are switched through relays, not driven directly from an ESP32 pin. The two relays sit inside the controller enclosure alongside the terminal blocks. That gives the low-voltage control electronics a clear boundary from the switched load side, and inductive flyback suppression protects the control side from voltage spikes when relay coils and inductive loads switch off.</p>
+  <p>The controller enclosure also carries the hand-wired stripboard, which ties the ESP32, relay connections and terminals together. The layout is intentionally serviceable: terminals for field wiring, relays for the machine loads and a removable panel that opens to the LCD and keypad.</p>
+
+  <h2>Flow sensing and LCD calibration</h2>
+  <p>Dispensed oil is measured, not timed. A Hall-effect flow sensor produces pulses as oil moves through the line, and the ESP32 counts those pulses to calculate volume. The flow sensor is only useful once the controller knows how many pulses correspond to a litre, so the firmware includes a calibration routine on the LCD.</p>
+  <p>In the calibration screen the machine pumps a test volume of <strong>1.00 L</strong> while counting pulses, with stop and cancel options available on the display. The bench-calibration photograph shows the setup used to run this step: the ESP32, keypad, LCD, relays and flow sensor wired together on the bench before final assembly. Calibration is documented here as a build procedure; no accuracy or repeatability figure is claimed for the finished machine.</p>
+  <p>Integration debugging covered the keypad debouncing, the flow pulse counting and the relay switching alongside firmware compilation. During normal use the same interrupt-driven pulse-counting path feeds the running volume on the display and the amount used to price a vend.</p>
+
+  <h2>M-Pesa Daraja and Cloudflare Workers</h2>
+  <p>Payment integration is built around the <strong>M-Pesa Daraja API</strong>, reached through <strong>Cloudflare Workers</strong>. The Worker handles STK Push requests and C2B payment callbacks on the cloud side. That offloads TLS and JSON parsing from the ESP32 main control loop, keeping the firmware focused on the keypad, LCD, flow counting and relay control while payment outcomes return through the Worker. The vending flow uses the payment result before releasing oil.</p>
+  <p>The client's firmware source, API credentials, passkeys and private account details are not published. The architecture is described here at the level appropriate for a portfolio: the controller, the serverless Worker and the Daraja API each have a defined role, and the secrets stay off this page.</p>
+
+  <h2>The build, photo by photo</h2>
+  <p>The nine photographs in the gallery follow the build from plywood to finished machine. They are published as supplied and framed to keep the subject centred.</p>
+
+  <h3 class="wu-stage">1 · Plywood stock and cabinet sections</h3>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-plywood-panels.jpg" width="899" height="1599" loading="lazy" alt="Stacks of film-faced plywood panels sorted by size on a tiled floor">
+    <figcaption>Film-faced plywood stock sorted by panel size before assembly.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-cabinet-build.jpg" width="1200" height="1600" loading="lazy" alt="Film-faced plywood cabinet sections laid in a row before assembly">
+    <figcaption>The machine's cabinet sections cut from film-faced plywood before assembly.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-hopper-tools.jpg" width="1200" height="1208" loading="lazy" alt="Top of the Cooking Oil ATM showing the white control box, black hopper cut-out and hand tools">
+    <figcaption>The top section during fit-out: control box, black dispenser cut-out and tools. The Simple Electrics phone number on the workshop poster behind was cropped out of this published copy.</figcaption>
+  </figure>
+
+  <h3 class="wu-stage">2 · Control panel and controller</h3>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-panel-in-hand.jpg" width="899" height="1599" loading="lazy" alt="White control panel held in hand showing LCD window, 4 by 4 keypad and red switch">
+    <figcaption>The control panel in hand before final mounting: LCD window, 4×4 keypad, red switch and the parts list page beside it.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-controller-inside.jpg" width="1200" height="1600" loading="lazy" alt="Inside the white controller enclosure showing relays, power terminals and hand-wired stripboard">
+    <figcaption>Inside the white enclosure: twin relays, terminal blocks and the hand-wired stripboard above them.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-price-screen.jpg" width="525" height="890" loading="lazy" alt="Control panel close-up with LCD showing price 260 Ksh per litre and M-Pesa, Cash and Admin options">
+    <figcaption>The vend screen on the LCD: 'Price: 260 Ksh/L', M-Pesa/Cash/Admin options and R:0.0L. WiFi reads OFF in this frame.</figcaption>
+  </figure>
+
+  <h3 class="wu-stage">3 · Bench calibration and the finished machine</h3>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-bench-calibration.jpg" width="1600" height="1200" loading="lazy" alt="Bench calibration setup with ESP32, keypad, LCD, flow sensor and relay wired on a table">
+    <figcaption>Bench calibration of the pump and flow sensor: ESP32, keypad, LCD, relays and the flow sensor on the mat.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/oil-atm/oil-atm-lcd-calibration.jpg" width="1600" height="1200" loading="lazy" alt="LCD showing a flow calibration routine while pumping 1.00 L with pulses counted">
+    <figcaption>The flow calibration routine on the LCD while pumping 1.00 L: pulse counter and stop/cancel options.</figcaption>
+  </figure>
+  <p>The finished machine is the photograph at the top of this page: the assembled cabinet with its control panel, LCD window, keypad and measuring cup.</p>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li><strong>Firmware debugging across layers.</strong> Compilation errors, keypad mapping and wiring faults can look similar from the outside; isolating one layer at a time is what moves a build forward.</li>
+    <li><strong>Power and switching design.</strong> Designing the isolated multi-rail supply in KiCad and using relays for the pump and heater made the separation between control and load explicit.</li>
+    <li><strong>Calibration as part of the product.</strong> A flow sensor only becomes a measuring instrument once the pulse count is matched to a known volume.</li>
+    <li><strong>Serverless payment integration.</strong> Putting the Daraja API integration behind a Cloudflare Worker keeps payment credentials away from the embedded firmware.</li>
+    <li><strong>Finishing a machine.</strong> Building the cabinet, fitting the panel and bringing the wiring together turned working bench electronics into a complete product.</li>
+  </ul>
+
+  <h2>Limits of this write-up</h2>
+  <div class="wu-callout">
+    <p>This page documents a machine built to completion at Simple Electrics during a fourth-year industrial attachment. No throughput, dispensing accuracy, uptime or transaction-volume claim is made here. Client firmware, credentials and private account details are not published. Three terminal screenshots were excluded because they showed command history, a development hostname, an ESP32 MAC address or client code, and one workshop poster was cropped to remove a phone number.</p>
+  </div>
+
+  <section class="wu-refs" aria-label="References">
+    <div>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="../index.html#project-oil-atm">Cooking Oil ATM</a></li>
+        <li><a href="../index.html#project-kids-tracker">Light and Hope Kids Tracker Prototype</a></li>
+        <li><a href="../index.html#project-malito">Project Malito v1</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Related lab notes</h2>
+      <p>None for this note.</p>
+    </div>
+    <div>
+      <h2>External link</h2>
+      <ul>
+        <li><a href="https://www.simpleelectrics.co.ke/" target="_blank" rel="noopener">Simple Electrics ↗</a></li>
+        <li><a href="https://developer.safaricom.co.ke/" target="_blank" rel="noopener">M-Pesa Daraja API ↗</a></li>
+        <li><a href="https://workers.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Workers ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Supporting documents</h2>
+      <p>None for this note. Client firmware, credentials and private account details are not published.</p>
+    </div>
+  </section>
+
+  <p class="wu-foot"><a href="../index.html#all-projects">← Back to all projects</a> · <a href="../index.html#projects">Featured projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-line telos">TELOS</span>
+    <span>© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
+    <a href="../index.html">Back to the career portfolio ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
