@@ -7,9 +7,34 @@
   <title>Project Malito v1 · Margaret Karacho</title>
   <meta name="description" content="Project Malito v1: an ESP32 irrigation and farm-monitoring rig with Blynk remote control, sensor monitoring and automatic crop-profile irrigation.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=2026-12-24a">
-  <script src="../script.js?v=2026-12-24a" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=2026-12-24c">
+  <script src="../script.js?v=2026-12-24c" defer></script>
   <link rel="canonical" href="https://margaretkaracho.github.io/projects/malito-v1.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Project Malito v1",
+    "author": {
+      "@type": "Person",
+      "name": "Margaret Wanja Karacho",
+      "url": "https://margaretkaracho.github.io/"
+    },
+    "url": "https://margaretkaracho.github.io/projects/malito-v1.html",
+    "keywords": [
+      "ESP32",
+      "IoT",
+      "Irrigation",
+      "Blynk",
+      "C++",
+      "PlatformIO",
+      "Sensors",
+      "Relays",
+      "Automation",
+      "Agriculture"
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -46,7 +71,7 @@
   <p class="wu-standfirst">An internet-connected irrigation system built to answer one question: can a farmer in Nairobi water and monitor a farm in Kisumu from their phone, and can the system do most of it on its own? The farm is hypothetical. This is a lab rig, built and photographed at JKUAT during school term.</p>
 
   <figure>
-    <img src="../images/malito-v1-rig.jpg" width="720" height="389" alt="The Project Malito v1 test rig in the lab: a clear header tank on a wooden frame, a white farm-tank bucket with a sensor above it, a sealed enclosure and a black 12 V battery">
+    <img src="../images/malito/malito-v1-rig.jpg" width="720" height="389" alt="The Project Malito v1 test rig in the lab: a clear header tank on a wooden frame, a white farm-tank bucket with a sensor above it, a sealed enclosure and a black 12 V battery">
     <figcaption>The v1 test rig in the JKUAT lab, photographed during school term. Top: header tank (water source). Middle: the 20 L bucket acts as the farm tank with the ultrasonic level sensor above it. Bottom left: pump and electronics enclosure; bottom right: 12 V sealed lead-acid battery.</figcaption>
   </figure>
 
@@ -124,7 +149,7 @@
   </ul>
 
   <figure>
-    <img src="../images/esp32-pinout.jpg" width="1024" height="599" loading="lazy" alt="ESP32 NodeMCU-32S Kit pinout diagram">
+    <img src="../images/malito/esp32-pinout.jpg" width="1024" height="599" loading="lazy" alt="ESP32 NodeMCU-32S Kit pinout diagram">
     <figcaption>ESP32 NodeMCU-32S Kit pinout, used as the reference for the v1 wiring. Diagram © mischianti.org, licensed CC BY-NC-ND, reproduced unmodified. <a href="https://www.mischianti.org" target="_blank" rel="noopener">mischianti.org ↗</a></figcaption>
   </figure>
 
@@ -716,7 +741,7 @@ void loop() {
   <p>The proposed system runs six zones, each one a crop and location documented in coastal Kenya. Amaranthus at Mivumoni in Kwale. Cassava at Kaloleni in Kilifi. Cowpea at Mariakani in Kilifi. Maize at the Bura Irrigation Scheme in Tana River. Rice at the Tana Delta project across Tana River and Lamu. Sugarcane at Ramisi in Kwale. Each zone gets its own crop profile, with soil moisture controlling water delivery and electrical conductivity monitoring salinity.</p>
   <p>The build is a laboratory-scale prototype. Microcontrollers handle sensor data acquisition while the PLC keeps responsibility for the irrigation control of the whole system, and an HMI dashboard displays zone status.</p>
   <figure>
-    <img src="../images/malito-v2-flowchart.png" alt="Proposed Malito v2 system flow: a 20-litre jerrycan feeds a 12-volt pump into an elevated tank with overflow and drain return; each of six crop zones runs a valve, flow sensor, moisture probe and collection cup; an EC probe tests each cup first and drainage collects in a 5-litre jerrycan; a microcontroller feeds a PLC that controls irrigation, with an HMI on laptop and phone" loading="lazy">
+    <img src="../images/malito/malito-v2-flowchart.png" width="1266" height="1462" alt="Proposed Malito v2 system flow: a 20-litre jerrycan feeds a 12-volt pump into an elevated tank with overflow and drain return; each of six crop zones runs a valve, flow sensor, moisture probe and collection cup; an EC probe tests each cup first and drainage collects in a 5-litre jerrycan; a microcontroller feeds a PLC that controls irrigation, with an HMI on laptop and phone" loading="lazy">
     <figcaption>How the proposed Malito v2 would work. Water moves from a 20-litre jerrycan through a 12-volt pump to an elevated tank with overflow and drain return. Six branches each run a valve, flow sensor, crop zone and collection cup. The EC probe tests each cup first, and the cups drain into a 5-litre jerrycan. Microcontroller, PLC and HMI share the control and monitoring. A visualisation of the proposed final-year project, not yet built.</figcaption>
   </figure>
   <p class="wu-sketchname">Proposal — <a href="../documents/project-malito-v2-proposal.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>

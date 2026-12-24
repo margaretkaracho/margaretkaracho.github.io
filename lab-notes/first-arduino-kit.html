@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>The first Arduino kit and microcontroller fundamentals · Margaret Karacho</title>
+  <meta name="description" content="A lab note on the first Arduino kit and self-taught microcontroller fundamentals: GPIO outputs, binary counters, analog sensing, PWM and serial debugging during the gap year after Lectrotel Microsystems.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=2026-12-24c">
+  <script src="../script.js?v=2026-12-24c" defer></script>
+  <link rel="canonical" href="https://margaretkaracho.github.io/lab-notes/first-arduino-kit.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The first Arduino kit and microcontroller fundamentals",
+    "description": "A lab note on the first Arduino kit and self-taught microcontroller fundamentals: GPIO outputs, binary counters, analog sensing, PWM and serial debugging during the gap year after Lectrotel Microsystems.",
+    "author": {
+      "@type": "Person",
+      "name": "Margaret Wanja Karacho",
+      "url": "https://margaretkaracho.github.io/"
+    },
+    "url": "https://margaretkaracho.github.io/lab-notes/first-arduino-kit.html",
+    "keywords": ["Arduino", "Embedded Systems", "C++", "GPIO", "PWM", "ADC", "Microcontrollers", "Breadboard", "Arduino Uno", "Arduino Mega 2560"]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Career Portfolio</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#all-projects">Projects</a>
+      <a href="../index.html#journey">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#lab-notes" class="active" aria-current="page">Lab Notes</a>
+      <a href="../index.html#about">About Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wu">
+  <a class="wu-back" href="../index.html#lab-notes">← All lab notes</a>
+
+  <div class="wu-tags" aria-label="Tags">
+    <span>Learning · Embedded</span>
+    <span>Arduino Uno · Mega 2560</span>
+    <span>May 2025 · gap year</span>
+    <span>Self-taught</span>
+  </div>
+
+  <h1>The first Arduino kit and microcontroller fundamentals</h1>
+  <p class="wu-standfirst">The first Arduino kit arrived after my Lectrotel Microsystems attachment introduced me to microcontrollers. During the gap year I worked through Paul McWhorter's Arduino course at my own pace, building eleven sketches and a handful of adjacent breadboard circuits. No certificate came out of this period; the evidence is the circuits, the code and the notes.</p>
+
+  <figure>
+    <img src="../images/arduino/five-bit-binary-counter.jpeg" width="1280" height="960" alt="The five-bit binary counter, five LEDs and series resistors on a breadboard over a handwritten notebook">
+    <figcaption>The five-bit binary counter: five LEDs on pins 2 to 6 count from 0 to 31, with series resistors on a breadboard over a handwritten notebook.</figcaption>
+  </figure>
+
+  <h2>Where the kit came from</h2>
+  <p>At <a href="https://www.lectrotel.com/" target="_blank" rel="noopener">Lectrotel Microsystems</a> I met microcontrollers, GPIO and sensor interfacing for the first time. The attachment showed me what a board and a few components could do; the first Arduino kit after it let me keep going independently during the gap year, self-taught following Paul McWhorter's YouTube course.</p>
+  <p>The early work was deliberately small: one output, then several, then a pattern, then an input. Each lesson added one idea to the same setup.</p>
+
+  <h2>GPIO and digital outputs</h2>
+  <p>The first sketch blinked three LEDs on pins 13, 12 and 11, each on its own timing pattern. That introduced the Arduino C++ sketch structure: <code>setup()</code> runs once and sets <code>pinMode(pin, OUTPUT)</code>, then <code>loop()</code> repeats, switching pins with <code>digitalWrite()</code> and pausing with <code>delay()</code>. The novelty was not a complicated circuit; it was that code I wrote made physical outputs change in time.</p>
+
+  <h2>Binary counters and digital systems</h2>
+  <p>The counter lessons turned a row of LEDs into a binary number. The two-bit rehearsal used two LEDs on pins 8 and 9 to count from 0 to 3. The four-bit build declared pins 2 to 5 and counted 0 to 15, one pattern per number. The five-bit build added a fifth LED on pin 6 and counted 0 to 31. Writing every state explicitly made the relationship between bits, pins and binary values visible before loops and arrays took over.</p>
+  <figure>
+    <img src="../images/arduino/two-bit-binary-counter.jpeg" width="1200" height="1600" loading="lazy" alt="The two-bit binary counter, two LEDs as the two bits on a breadboard, beside a keyboard">
+    <figcaption>The two-bit binary counter, two LEDs as the two bits on a breadboard, beside a keyboard. The rehearsal before the four-bit build.</figcaption>
+  </figure>
+
+  <h2>Analog sensing, thresholds and PWM</h2>
+  <p>Lesson 5 moved from digital outputs to <code>analogRead()</code> on A3, converting the raw ADC reading to volts with <code>(5.0 / 1023.0) * readVal</code>. Lesson 7 read a potentiometer on A2 and printed the voltage to the Serial Monitor. Lessons 8 and 9 used <code>if</code> statements to switch LEDs on voltage thresholds, and lesson 10 used <code>analogWrite()</code> with <code>analogRead()</code> scaled by <code>(255.0 / 1023.0)</code> to dim an LED from a potentiometer. Lesson 11 used <code>for</code> loops to blink three LEDs and then five without repeating blocks of code.</p>
+  <figure>
+    <img src="../images/arduino/05-analog-read.jpeg" width="720" height="1280" loading="lazy" alt="Arduino Uno powered on with its L and ON LEDs lit, connected to a breadboard with two resistors">
+    <figcaption>Lesson 5, analog read: reading a voltage on A3 and computing it in volts with <code>(5.0 / 1023.0) * readVal</code>.</figcaption>
+  </figure>
+
+  <h2>Adjacent builds outside the course</h2>
+  <p>The kit kept going after the course. A 16×2 character LCD and a red 7-segment display were wired to a breadboard, an Arduino Mega 2560 drove two breadboards of LEDs, and two stand-alone flasher builds centred on an 8-pin DIP timer IC came from the same self-teaching period. Those builds are the bridge between following lessons and building something of my own design.</p>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li><strong>GPIO and timing.</strong> The basics of outputs, delays and blink patterns are the same building blocks later used for relays, buzzers and LEDs on larger projects.</li>
+    <li><strong>ADC and PWM.</strong> Reading a potentiometer and writing a PWM duty cycle gave a concrete feel for analog values on a digital microcontroller.</li>
+    <li><strong>Conditionals and loops.</strong> Switching on voltage thresholds and repeating patterns with <code>for</code> loops made the code shorter and easier to change.</li>
+    <li><strong>Repetition beats theory alone.</strong> The gap-year period earned no certificate, but working through the failures and rewriting each sketch built a foundation I later relied on for ESP32 firmware.</li>
+  </ul>
+
+  <div class="wu-callout">
+    <p><strong>Where the full record lives.</strong> Every lesson, sketch and available photograph is collected in the full write-up. The source sketches, remaining photos and demo clips live in the <a href="https://github.com/margaretkaracho/Arduino-Embedded-Foundations" target="_blank" rel="noopener">Arduino-Embedded-Foundations repository</a>.</p>
+  </div>
+
+  <h2>Limits of this note</h2>
+  <p>This was self-directed learning, not a certified course. Lesson 2's four-bit build, and lessons 4 and 6 (analog write/PWM and Serial Monitor printing), are documented in the repository but have no photographs; the four-bit build is on video, the two-bit rehearsal and five-bit build are photographed, and the timer-IC flashers and the Mega 2560 and LCD builds sit outside the repository but belong to the same self-teaching period.</p>
+
+  <section class="wu-refs" aria-label="References">
+    <div>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="../index.html#project-arduino-fundamentals">Arduino &amp; Microcontroller Fundamentals</a></li>
+        <li><a href="../projects/arduino-foundations.html">Full lesson-by-lesson write-up</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Related lab notes</h2>
+      <ul>
+        <li><a href="../index.html#note-malito-v1">Project Malito v1</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>External link</h2>
+      <ul>
+        <li><a href="https://github.com/margaretkaracho/Arduino-Embedded-Foundations" target="_blank" rel="noopener">Arduino-Embedded-Foundations on GitHub ↗</a></li>
+        <li><a href="https://www.youtube.com/playlist?list=PLGs0VKk2DiYx6CMdOQR_hmJ2NbB4mZQn-" target="_blank" rel="noopener">Paul McWhorter's Arduino course ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Supporting documents</h2>
+      <ul>
+        <li><a href="../documents/arduino-sketches.zip" download>Arduino sketches (.zip)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="wu-foot"><a href="../index.html#lab-notes">← Back to all lab notes</a> · <a href="../index.html#projects">Featured projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-line telos">TELOS</span>
+    <span>© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
+    <a href="../index.html">Back to the career portfolio ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

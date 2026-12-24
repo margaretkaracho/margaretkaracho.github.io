@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>The first 3D print, at Simple Electrics · Margaret Karacho</title>
+  <meta name="description" content="A fabrication lab note on the first 3D print at Simple Electrics: early Blender 2.79 modelling, moving to PrusaSlicer, FDM bed leveling, filament extrusion and the print that did not finish.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=2026-12-24c">
+  <script src="../script.js?v=2026-12-24c" defer></script>
+  <link rel="canonical" href="https://margaretkaracho.github.io/lab-notes/first-3d-print.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The first 3D print, at Simple Electrics",
+    "description": "A fabrication lab note on the first 3D print at Simple Electrics: early Blender 2.79 modelling, moving to PrusaSlicer, FDM bed leveling, filament extrusion and the print that did not finish.",
+    "author": {
+      "@type": "Person",
+      "name": "Margaret Wanja Karacho",
+      "url": "https://margaretkaracho.github.io/"
+    },
+    "url": "https://margaretkaracho.github.io/lab-notes/first-3d-print.html",
+    "keywords": ["3D Printing", "FDM", "Blender", "PrusaSlicer", "Slicing", "Bed Leveling", "Filament Extrusion", "Prototyping", "Fabrication"]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Career Portfolio</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#all-projects">Projects</a>
+      <a href="../index.html#journey">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#lab-notes" class="active" aria-current="page">Lab Notes</a>
+      <a href="../index.html#about">About Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wu">
+  <a class="wu-back" href="../index.html#lab-notes">← All lab notes</a>
+
+  <div class="wu-tags" aria-label="Tags">
+    <span>Fabrication · 3D Printing</span>
+    <span>Blender 2.79 · PrusaSlicer</span>
+    <span>Jul – Sep 2026 · Simple Electrics</span>
+    <span>Build log</span>
+  </div>
+
+  <h1>The first 3D print, at Simple Electrics</h1>
+  <p class="wu-standfirst">My first attempt at 3D modelling was in 2020, when I first got my laptop. Years later, at the Simple Electrics attachment, I got to attempt my first 3D print — my own model and my own settings on the workshop printer. It did not finish, and this note records what the design-to-print pipeline actually demanded.</p>
+
+  <figure>
+    <img src="../images/lab-notes/blender-2020-screen.jpg" width="1200" height="1600" alt="Blender 2.79 on an HP laptop screen: a 3D model under construction, showing the outliner and a vertex count above 83,000">
+    <figcaption>Blender 2.79 on an HP laptop, 2020: an early self-directed model in progress. The header reads v2.79 with over 83,000 vertices across 22 objects; the Outliner lists the pieces (Sphere.007 among them). Never finished, never printed.</figcaption>
+  </figure>
+
+  <h2>Blender 2.79 and the first modelling attempts</h2>
+  <p>In 2020 I downloaded numerous programs hoping to use all of them, and one was Blender. The two photographs on this page are self-directed attempts at a 3D scene: a multi-object model on an HP laptop in Blender 2.79. I did not really understand what I was doing; I thought I could make a cartoon movie or something. The software made the laptop hang constantly, so I gave up on the idea. The scene was never finished and never printed.</p>
+  <p>For years I just watched 3D-printing videos on YouTube. It felt far out of reach until I saw the first 3D printer in real life at <a href="https://www.lectrotel.com/" target="_blank" rel="noopener">Lectrotel Microsystems</a> in June 2024, watching an enclosure get printed for a PCB. I never got to use it myself.</p>
+
+  <figure>
+    <img src="../images/lab-notes/blender-2020-two-views.jpg" width="1600" height="1200" loading="lazy" alt="Split viewports of the same Blender 2.79 scene: two perspectives on the multi-object model">
+    <figcaption>Split viewports of the same scene in Blender 2.79, 2020. This is where the 3D interest started, years before Simple Electrics and the design-to-print pipeline this note is about.</figcaption>
+  </figure>
+
+  <h2>The first print at Simple Electrics</h2>
+  <p>At the <a href="https://www.simpleelectrics.co.ke/" target="_blank" rel="noopener">Simple Electrics</a> attachment I did not waste the chance. The first print that was fully mine used my own model and my own settings on the workshop's Creality FDM printer. The design was deliberately simple: a circular shape with a circle inside it, chosen to learn the design-to-print pipeline rather than to produce a complicated part.</p>
+
+  <h2>FDM slicing workflow in PrusaSlicer</h2>
+  <ul>
+    <li><strong>Choose a slicer that works.</strong> Ultimaker Cura did not work for me in that setup, so I used PrusaSlicer to turn the model into a printable toolpath.</li>
+    <li><strong>Profile first.</strong> The slicer profile sets layer height, walls, infill, temperatures and speed. The model is only half the job; the machine needs settings matched to the material and the printer.</li>
+    <li><strong>Bed leveling and first layer.</strong> The bed has to be level and reach the correct temperature before the first layer can stick. When the bed would not warm up properly, the print could not be trusted to continue.</li>
+    <li><strong>Filament extrusion.</strong> Extrusion depends on the filament type and its temperature. The exact filament type was not available for this attempt, which left the profile guessing at the material's behaviour.</li>
+    <li><strong>Result.</strong> The print did not finish. The attempt is documented as a first contact with FDM fabrication, not as a finished part.</li>
+  </ul>
+
+  <h2>Mechanical prototyping notes</h2>
+  <p>The lesson was that the slicer profile and the physical filament cannot be negotiated with; both have to agree before the nozzle moves. Mechanical prototyping with FDM also depends on thinking ahead about orientation, overhangs, tolerances and how a part will be supported. A simple circular model with a circle inside gave a clean test of the workflow: model in Blender, slice in PrusaSlicer, prepare the bed, load the filament, and only then start the print.</p>
+  <p>3D printing is a fabrication skill, not a project on its own, which is why it lives here in the lab notes and under <strong>Fabrication &amp; Manufacturing</strong> in my Technical Cores.</p>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li><strong>Slicer and material are part of the design.</strong> A model that looks right on screen still fails if the profile, bed temperature and filament do not agree.</li>
+    <li><strong>Prepare the machine before blaming the model.</strong> Bed leveling and warm-up are not optional setup steps; they decide whether the first layer survives.</li>
+    <li><strong>Start with a calibration shape.</strong> A simple circular design isolates the pipeline from the complexity of the part.</li>
+    <li><strong>Keep the attempt honest.</strong> The first print did not finish; the useful outcome is the workflow knowledge carried into the next attempt.</li>
+  </ul>
+
+  <div class="wu-callout">
+    <p><strong>Limits of this note.</strong> The photographs are of the 2020 Blender attempts, not of a completed print. The first print at Simple Electrics did not finish because the exact filament type was not available and the bed would not warm up properly. No dimensional accuracy, strength or finished-part claim is made here.</p>
+  </div>
+
+  <section class="wu-refs" aria-label="References">
+    <div>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="../index.html#project-oil-atm">Cooking Oil ATM</a></li>
+        <li><a href="../index.html#project-kids-tracker">Light and Hope Kids Tracker Prototype</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Related lab notes</h2>
+      <p>None for this note.</p>
+    </div>
+    <div>
+      <h2>External link</h2>
+      <ul>
+        <li><a href="https://www.prusa3d.com/page/prusaslicer_424/" target="_blank" rel="noopener">PrusaSlicer ↗</a></li>
+        <li><a href="https://www.blender.org/" target="_blank" rel="noopener">Blender ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Supporting documents</h2>
+      <p>None for this note.</p>
+    </div>
+  </section>
+
+  <p class="wu-foot"><a href="../index.html#lab-notes">← Back to all lab notes</a> · <a href="../index.html#projects">Featured projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-line telos">TELOS</span>
+    <span>© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
+    <a href="../index.html">Back to the career portfolio ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

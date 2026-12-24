@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6eaed">
+  <title>The dual-boot that fought back · Margaret Karacho</title>
+  <meta name="description" content="A Linux lab note on a failed Ubuntu and Windows dual-boot: partition mapping, GRUB bootloader recovery, file-system conflicts, isolating the two systems, and setting up a sandboxed Kali Linux virtual machine.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=2026-12-24c">
+  <script src="../script.js?v=2026-12-24c" defer></script>
+  <link rel="canonical" href="https://margaretkaracho.github.io/lab-notes/dual-boot-workstation.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The dual-boot that fought back",
+    "description": "A Linux lab note on a failed Ubuntu and Windows dual-boot: partition mapping, GRUB bootloader recovery, file-system conflicts, isolating the two systems, and setting up a sandboxed Kali Linux virtual machine.",
+    "author": {
+      "@type": "Person",
+      "name": "Margaret Wanja Karacho",
+      "url": "https://margaretkaracho.github.io/"
+    },
+    "url": "https://margaretkaracho.github.io/lab-notes/dual-boot-workstation.html",
+    "keywords": ["Linux", "Ubuntu", "Windows", "GRUB", "dual-boot", "partitioning", "Kali Linux", "VirtualBox", "UEFI", "troubleshooting"]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Margaret Karacho, back to the career portfolio">
+      <svg class="brand-mark brand-mark-mk" viewBox="0 0 68 64" role="img" aria-label="MK monogram"><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="4" fill="#fbfdfe"/><path d="M4,48 L4,16 L9.5,16 L18,32.5 L26.5,16 L32,16 L32,48 L25,48 L25,30 L18,43 L11,30 L11,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/><path d="M36,48 L36,16 L43.5,16 L43.5,28.5 L55,16 L63,16 L49.5,34 L63.5,48 L53.5,48 L43.5,35 L43.5,48 Z" stroke="#32091b" stroke-width="0.85" stroke-linejoin="miter" stroke-miterlimit="4" fill="none"/></svg>
+      <span class="brand-type"><strong>MARGARET KARACHO</strong><small>Career Portfolio</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#all-projects">Projects</a>
+      <a href="../index.html#journey">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#lab-notes" class="active" aria-current="page">Lab Notes</a>
+      <a href="../index.html#about">About Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wu">
+  <a class="wu-back" href="../index.html#lab-notes">← All lab notes</a>
+
+  <div class="wu-tags" aria-label="Tags">
+    <span>Linux · Security</span>
+    <span>Ubuntu / Windows</span>
+    <span>2025 – early 2026</span>
+    <span>Debugging</span>
+  </div>
+
+  <h1>The dual-boot that fought back</h1>
+  <p class="wu-standfirst">AWS coursework led me to put Ubuntu beside Windows on my laptop. The first attempt failed, I ignored it for months, and when I came back the machine had new ways to fight. This lab note collects the partitioning, GRUB, file-permission and Kali sandbox lessons behind the dual-boot workstation.</p>
+
+  <figure>
+    <img src="../images/linux/grub-boot-menu.jpg" width="900" height="559" alt="GRUB boot menu listing Ubuntu, Advanced options for Ubuntu, Memory test, Windows Boot Manager on /dev/sda1 and UEFI Firmware Settings">
+    <figcaption>The GRUB menu after the repair: Ubuntu, advanced Ubuntu options, memory test, Windows Boot Manager on /dev/sda1 and UEFI firmware settings. No usernames or personal paths are shown.</figcaption>
+  </figure>
+
+  <h2>Why I started</h2>
+  <p>The AWS Cloud Foundations coursework put Linux in front of me properly. I wanted Ubuntu on the laptop I used every day without giving up Windows, so I chose a dual-boot instead of a virtual machine. The plan sounded simple: shrink the Windows partition, install Ubuntu beside it, and pick an operating system at boot.</p>
+  <p>It was my first real encounter with partition tables, bootloaders and the fact that two operating systems can disagree about who owns a disk.</p>
+
+  <h2>Partitioning and the failed first attempt</h2>
+  <p>The installation ran into partitioning problems, and Windows interfered with the Ubuntu installation. I did not yet have a clean mental model of the disk: which partition was the boot partition, which one held Windows, which one I was allowed to shrink, and where GRUB would write itself. The first attempt did not produce a working dual-boot.</p>
+  <p>I ignored it for months. The laptop still booted, the coursework moved on, and the unfinished install sat there as a thing I would fix later.</p>
+
+  <h2>Nakuja forced the fix</h2>
+  <p>Later I was invited to the <a href="https://nakujaproject.com/" target="_blank" rel="noopener">Nakuja Project</a> flight recovery team. The work needed a Linux terminal, Git and PlatformIO, and flashing an ESP32 from the terminal. A half-finished dual-boot was no longer an inconvenience; it was in the way. I went back and repaired the setup.</p>
+  <p>Nakuja also gave me the workflow that made the repair testable: Git for version control, PlatformIO from the Ubuntu terminal, and a reason to care whether the machine could reach the board reliably.</p>
+
+  <h2>GRUB bootloader recovery</h2>
+  <p>Repairing the boot path meant making the two systems visible to the bootloader again. The result is the GRUB menu above: Ubuntu, advanced options for Ubuntu, the memory test, Windows Boot Manager on <code>/dev/sda1</code>, and UEFI firmware settings. Both operating systems are reachable from one menu, and the Windows entry stays on its own partition.</p>
+  <p>Before the repair, the boot order and partition ownership were not clear enough to trust. The lesson was to treat the bootloader as part of the system to diagnose, not as magic that happens after the install. Confirm which disk and partition each OS owns first, then repair the boot path deliberately and keep a way back if one side refuses to boot.</p>
+
+  <h2>Losing work on both sides</h2>
+  <p>The repair was not the end of it. At one point I lost work in both Windows 11 and the Ubuntu partition. That changed the problem from “make the install work” to “make the two systems stop damaging each other”.</p>
+  <p>I downgraded Windows 11 to Windows 10, then switched off the SSD port that the Ubuntu drive sat on so Windows could not write into it. I restricted file permissions further, then brought Ubuntu back. The point was not secrecy or cleverness. It was isolation: one operating system should not be able to reach into the other's disk while I was not looking.</p>
+
+  <h2>Linux troubleshooting notes</h2>
+  <ul>
+    <li><strong>Map the partitions first.</strong> Know which physical disk and which partition each operating system owns before shrinking, formatting or repairing anything.</li>
+    <li><strong>Freeze the other side out.</strong> Disabling the SSD port that held the Ubuntu drive stopped Windows from writing into it. File permissions were tightened further before Ubuntu returned.</li>
+    <li><strong>Repair the boot path deliberately.</strong> The GRUB menu is the result: both systems reachable, with the Windows Boot Manager entry on <code>/dev/sda1</code> intact.</li>
+    <li><strong>Keep a recovery route.</strong> A dual-boot is only comfortable when there is a way back if one side refuses to boot.</li>
+  </ul>
+
+  <h2>Kali sandbox setup</h2>
+  <p>The Ubuntu host also carries a Kali Linux virtual machine, configured for hands-on security practice. Separating the practice environment from the daily-use system is the same isolation idea at a smaller scale: the experiments live in a guest, not in the host I depend on. The Kali machine is a practice sandbox, not a claim of security-testing results.</p>
+
+  <h2>What it taught me</h2>
+  <p>Looking back, the saga taught me the relevance of Linux in embedded systems more than it taught me any single command. The terminal stopped being a curiosity and became the place where the board, the toolchain and the code meet.</p>
+  <p>It was also the strongest start to my systems engineering journey. A dual-boot is a small system with real interfaces: storage, firmware, boot order, file systems and two operating systems with different assumptions. When it failed, I had to reason about the whole thing rather than patch one symptom.</p>
+
+  <div class="wu-callout">
+    <p><strong>The practical rule.</strong> Map your partitions, know which OS owns which block device, and never dual-boot without a way to freeze one side out.</p>
+  </div>
+
+  <h2>Limits of this note</h2>
+  <p>This is a personal workstation story, not a benchmark or a security claim. No performance figures, uptime claims or security-testing results are presented here. The full project entry is <a href="../projects/dual-boot.html">The dual-boot that fought back</a> on the project side of the portfolio.</p>
+
+  <section class="wu-refs" aria-label="References">
+    <div>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="../index.html#project-dual-boot">Dual-Boot Linux Workstation &amp; Security Testing Setup</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Related lab notes</h2>
+      <ul>
+        <li><a href="first-arduino-kit.html">The first Arduino kit and microcontroller fundamentals</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>External link</h2>
+      <ul>
+        <li><a href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener">Ubuntu Desktop ↗</a></li>
+        <li><a href="https://www.kali.org/" target="_blank" rel="noopener">Kali Linux ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Supporting documents</h2>
+      <p>None for this note.</p>
+    </div>
+  </section>
+
+  <p class="wu-foot"><a href="../index.html#lab-notes">← Back to all lab notes</a> · <a href="../index.html#projects">Featured projects</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-line telos">TELOS</span>
+    <span>© <span id="year">2026</span> Margaret Wanja Karacho · Juja, Kenya</span>
+    <a href="../index.html">Back to the career portfolio ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

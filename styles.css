@@ -911,3 +911,24 @@ body.edit-mode .edit-hint { display: block; }
 .cv-card p { margin: 0 0 .85rem; max-width: 62ch; }
 .cv-frame { width: 100%; height: 480px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .cv-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: .85rem; }
+
+/* ===== Print / Save as PDF ===== */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .topbar, .sidebar, .sidebar-backdrop, .nav-toggle,
+  .filters, .core-filters, .core-filter-bar,
+  .footer a, .wu-back, .hero-links, .about-actions,
+  #modal, #lightbox, #request-modal { display: none !important; }
+  .grid-bg { display: none !important; }
+  .hero, .card, .pcard, .note, .wu, figure, table, pre, .tree, .wu-refs > div {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    border-color: #777 !important;
+  }
+  body, p, li, td, th, h1, h2, h3, h4, .lede, .wu-standfirst, .muted { color: #000 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+  .footer { border-top: 1px solid #777; }
+  .wu figure img, .pcard img, .jslide-img { max-height: 60vh !important; }
+  .code-fold > summary, .jslide-btn, .jslide-count, .gal-btn { display: none !important; }
+}

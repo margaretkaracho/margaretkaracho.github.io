@@ -287,10 +287,10 @@ const JOURNEY = [
     ], photoGroups: [
       { label: "My first project, the build and the test bench", layout: "slideshow", photos: [
       {
-        src: "images/malito-v1-rig.jpg", alt: "Project Malito v1 test rig in the JKUAT lab: a header tank on a wooden frame, a farm-tank bucket with a sensor above it, an enclosure and a black 12 V battery"
+        src: "images/malito/malito-v1-rig.jpg", alt: "Project Malito v1 test rig in the JKUAT lab: a header tank on a wooden frame, a farm-tank bucket with a sensor above it, an enclosure and a black 12 V battery"
       },
       {
-        src: "images/malito-tft-trial.jpeg", alt: "TFT display module tested for Project Malito, its screen glowing white with jumper wires attached"
+        src: "images/malito/malito-tft-trial.jpeg", alt: "TFT display module tested for Project Malito, its screen glowing white with jumper wires attached"
       }
     ] }
     ], documents: [

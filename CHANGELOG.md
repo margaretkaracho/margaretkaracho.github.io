@@ -1,5 +1,38 @@
 # Changelog, Margaret Karacho: Career Portfolio
 
+## 2026-12-24 · SEO and multi-page architecture: project write-ups, canonical metadata and 404
+
+**Goal** — implement the `SEO-AND-ARCHITECTURE.md` blueprint: dedicated write-up pages for the Cooking Oil ATM and Kids Tracker, crawler-visible project links, consistent canonical metadata, a complete sitemap and a custom 404 page.
+
+### What changed
+1. **New project write-ups** — `projects/cooking-oil-atm.html` and `projects/kids-tracker.html` follow the `projects/malito-v1.html` layout, header, `<main id="main" class="wu">` and footer, with self-referencing canonicals and descriptions. The Oil ATM page shows all nine gallery photographs and covers the ESP32 peripherals (I²C LCD, debounced 4×4 keypad, RC522 RFID, interrupt-driven Hall-effect flow sensing), relay-switched pump and heater with flyback suppression, the KiCad isolated multi-rail 12 V / 5 V / 3.3 V supply, 1.00 L LCD calibration and the M-Pesa Daraja STK Push / C2B Cloudflare Workers bridge, with client IP kept private. The Kids Tracker page shows all twelve gallery photographs and covers the ESP32-S NMEA-0183 UART GPS, I²C OLED telemetry, three-second hold SOS, TP4056 LiPo USB-C charger and boost power chain, ADC voltage-divider calibration, hardware progression and privacy notes.
+2. **`projects.js`** — `oil-atm` now uses `images/oil-atm/oil-atm-finished-machine.jpg` as its cover and links to `projects/cooking-oil-atm.html`; `kids-tracker` uses `images/kids-tracker/tracker-enclosure.jpg` and links to `projects/kids-tracker.html`.
+3. **Homepage metadata** — fixed the broken JSON-LD `sameAs` profile URLs to the real GitHub and LinkedIn profiles; set the specified description and Open Graph description; replaced the malformed nested `<noscript>` with a single clean fallback inside the Featured Projects section linking every `projects/*.html` write-up.
+4. **`sitemap.xml`** — lists the root with priority 1.0 and all six project pages with priority 0.8, all dated 2026-12-24.
+5. **`404.html`** — root-relative stylesheet and script, standard topbar/footer, direct links back to `https://margaretkaracho.github.io/` and to every project write-up; marked `noindex`.
+6. **Cache stamps** — bumped CSS/JS references from `?v=2026-12-15c` to `?v=2026-12-24c` in `index.html`, `404.html`, `photo-tuner.html`, the project pages and the new lab notes (the stale `portfolio-preview.html` snapshot was left untouched).
+
+**Note:** `robots.txt` already matched the blueprint with the canonical sitemap URL and disallows for `/photo-tuner.html` and `/portfolio-preview.html`; `googlea9235fe77157c658.html` was left untouched. `portfolio-preview.html` remains the stale generated snapshot.
+
+---
+
+## 2026-12-24 (Phase 2) · Standalone lab notes, TechArticle schema, CLS and print polish
+
+**Goal** — complete the second phase of the blueprint: standalone lab-note pages, structured data on every project and lab-note page, layout-shift safeguards and a recruiter-friendly print stylesheet.
+
+### What changed
+1. **New lab-note pages** — `lab-notes/dual-boot-workstation.html`, `lab-notes/first-arduino-kit.html` and `lab-notes/first-3d-print.html` follow the `projects/malito-v1.html` layout with self-canonical URLs and `TechArticle` JSON-LD. They expand the existing lab-note material on the Ubuntu/Windows dual-boot and GRUB recovery, the self-taught Arduino lessons, and the Simple Electrics 3D-print attempt, with no invented results.
+2. **`projects.js`** — the Arduino, dual-boot and 3D-print lab-note cards now link to their dedicated `lab-notes/*.html` pages.
+3. **Crawler fallback** — added a `<noscript>` list inside `index.html#lab-notes` linking all three lab-note pages; the Featured `<noscript>` already links the project write-ups.
+4. **`sitemap.xml`** — added all three lab-note URLs with priority 0.7 and `lastmod` 2026-12-24 alongside the root, six project pages and existing namespace.
+5. **Structured data** — added valid `TechArticle` JSON-LD blocks (`headline`, author, canonical `url`, `keywords`) to all six `projects/*.html` pages and all three `lab-notes/*.html` pages.
+6. **Images and layout shift** — added intrinsic `width`/`height` to the affiliation certificate and Malito v2 flowchart images, lazy loading to below-the-fold images, and descriptive alt text to the lightbox image.
+7. **Print stylesheet** — appended `@media print` rules to `styles.css` hiding the topbar/sidebar, filters, footer links and other controls while forcing high-contrast black-on-white typography for PDF export.
+8. **Verification** — HTML nesting, JSON-LD parsing, internal `href`/`src` existence across `index.html`, `projects/*.html`, `lab-notes/*.html` and `404.html`, and JavaScript syntax checks all pass.
+9. **Image folder cleanup** — moved the loose `malito-v1-rig.jpg`, `malito-tft-trial.jpeg`, `malito-v2-flowchart.png` and `esp32-pinout.jpg` into `images/malito/`, and moved `aws-cloud-practitioner-badge.png` into `images/affiliations/`; updated every live reference. `banner.jpg` and `profile.jpg` stay at `images/` root because the Open Graph and JSON-LD metadata reference those exact paths.
+
+---
+
 ## 2026-12-15 (second pass) · Hero tagline trimmed, Arduino photographs set upright and relabelled
 
 **Goal** — remove the irrelevant items from the hero line above the contact buttons, and fix the Arduino photographs that looked out of place (sideways copies, bad crops) and the captions that did not match the Arduino-Embedded-Foundations repo.
